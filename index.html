@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Christeby's™ — Own Everything. Pay Nothing.</title>
+<meta name="description" content="The auction house where every hammer falls in your favor and every payment fails. Bid on absurd million-dollar art, save millions, build your museum.">
+<meta property="og:title" content="Christeby's™ — Own Everything. Pay Nothing.">
+<meta property="og:description" content="The auction house where every hammer falls in your favor and every payment fails. Bid on absurd million-dollar art, save millions, build your museum.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pizzacatkkkkk.github.io/christebys/og_image.png">
+<meta property="og:url" content="https://pizzacatkkkkk.github.io/christebys/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Christeby's™ — Own Everything. Pay Nothing.">
+<meta name="twitter:image" content="https://pizzacatkkkkk.github.io/christebys/og_image.png">
+<style>
+:root{
+  --navy:#0B0F2C; --blue:#1764FF; --cyan:#00D4FF; --pink:#FF2D7A; --gold:#FFB800;
+  --bg:#F7F8FB; --card:#FFFFFF; --line:#E6E9F2; --muted:#6B7390;
+  --serif:Georgia,'Times New Roman',Times,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--navy);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif}
+body{max-width:520px;margin:0 auto;min-height:100vh;position:relative;
+  padding-bottom:96px}
+button{font-family:inherit;border:none;cursor:pointer;background:none;color:inherit}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(247,248,251,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px}
+.h-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card,.card *,.slot,.tab{scroll-margin-top:240px}
+.logo{font-family:var(--serif);font-size:21px;font-weight:800;letter-spacing:-.3px;color:var(--navy);margin-right:auto}
+.logo .tm{font-size:10px;vertical-align:super;color:var(--muted);font-weight:600;font-family:-apple-system,sans-serif}
+.spacer{flex:1}
+.chip{display:flex;align-items:center;gap:5px;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.chip .amt{color:var(--pink)}
+.chip.rank-chip{color:var(--navy)}
+.chip.rank-chip .rk{color:var(--gold);background:var(--navy);padding:1px 7px;border-radius:999px;font-size:11px}
+.lang-btn{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.cart-btn{position:relative;font-size:20px;padding:4px 6px}
+.badge{position:absolute;top:-4px;right:-6px;background:var(--pink);color:#fff;
+  font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;padding:0 4px}
+.tagline{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
+
+/* tabs */
+.tabs{display:flex;gap:8px;padding:12px 14px 4px}
+.tab{flex:1;padding:10px;border-radius:14px;font-size:14px;font-weight:800;
+  background:var(--card);border:1px solid var(--line);color:var(--muted);transition:.15s}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* wing chips */
+.wing-chips{display:flex;gap:8px;padding:0 14px 4px;flex-wrap:wrap}
+.wchip{font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--muted);transition:.15s}
+.wchip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* hero */
+.hero{margin:12px 14px;padding:16px;border-radius:18px;color:#fff;
+  background:linear-gradient(120deg,var(--blue),var(--cyan) 130%);overflow:hidden;position:relative}
+.hero h1{font-family:var(--serif);font-size:20px;font-weight:800;line-height:1.25;padding-right:104px}
+.hero p{font-size:12.5px;opacity:.92;margin-top:5px;font-weight:600}
+.hero .stamp{position:absolute;right:-6px;top:-6px;background:var(--gold);color:var(--navy);
+  font-size:10.5px;font-weight:800;padding:20px 14px 8px;transform:rotate(18deg);letter-spacing:.3px;white-space:nowrap}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px}
+
+/* 桌機：畫廊牆排版（手機規則不動） */
+@media (min-width:760px){
+  body{max-width:1100px}
+  header{padding:14px 24px}
+  .logo{font-size:26px}
+  .tabs{padding:16px 24px 4px;max-width:560px}
+  .hero{margin:16px 24px;padding:26px 28px}
+  .hero h1{font-size:30px}
+  .hero p{font-size:14.5px}
+  .wing-chips{padding:0 24px 4px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px;padding:16px 24px}
+  .coll-grid{grid-template-columns:repeat(5,1fr);gap:14px;padding:16px 24px}
+  .coll-head{padding:18px 24px 0}
+  .coll-sec-head{padding:16px 24px 0}
+  footer{margin:26px 24px 0}
+}
+@media (min-width:1020px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .coll-grid{grid-template-columns:repeat(6,1fr)}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;display:flex;flex-direction:column;position:relative;
+  box-shadow:0 1px 4px rgba(11,15,44,.05)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#F0F1F4}
+.card .body{padding:10px 11px 11px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-family:var(--serif);font-size:13.5px;font-weight:800;line-height:1.25}
+.card .tag{font-size:11px;color:var(--muted);line-height:1.35;flex:1}
+.price-row{display:flex;flex-direction:column;gap:1px;margin-top:2px}
+.was{font-size:10px;color:var(--muted);text-decoration:line-through;white-space:nowrap}
+.now{font-size:14.5px;font-weight:800;color:var(--blue);white-space:nowrap;letter-spacing:-.2px}
+.add{margin-top:6px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;
+  padding:9px;border-radius:12px;transition:transform .1s}
+.add:active{transform:scale(.94)}
+.add.zap{animation:zap .35s}
+@keyframes zap{30%{transform:scale(1.08);background:var(--pink)}}
+.badges{position:absolute;top:8px;left:8px;display:flex;gap:4px;z-index:2}
+.lotbadge{background:var(--navy);color:#fff;font-size:9.5px;font-weight:800;
+  padding:3px 7px;border-radius:999px;letter-spacing:.3px}
+.tierbadge{font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;color:#fff;
+  letter-spacing:.4px;text-transform:uppercase}
+.t-emerging{background:#8A93B2}.t-acclaimed{background:var(--blue)}
+.t-blue-chip{background:var(--pink)}.t-priceless{background:var(--gold);color:var(--navy)}
+.owned-tick{position:absolute;top:8px;right:8px;background:var(--cyan);color:var(--navy);
+  font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px}
+
+/* sponsor card (inserted every 12 lots in the auction grid) */
+.sponsor-card{grid-column:1/-1;align-items:center;text-decoration:none;
+  padding:16px 14px;gap:9px;border-color:var(--gold);cursor:pointer}
+.sponsor-card:active{transform:scale(.99)}
+.sponsor-pill{align-self:center;background:var(--gold);color:var(--navy);font-size:10px;
+  font-weight:800;letter-spacing:.6px;padding:3px 11px;border-radius:999px}
+.sponsor-card img{width:100%;max-width:900px;aspect-ratio:auto;object-fit:contain;
+  border-radius:12px;background:#fff;display:block}
+.sponsor-line{font-size:13.5px;font-weight:700;color:var(--navy);text-align:center;
+  max-width:640px;line-height:1.4}
+@media (min-width:760px){
+  .sponsor-card{padding:22px 18px;gap:12px}
+  .sponsor-line{font-size:16px}
+}
+
+/* collection / museum */
+.coll-head{padding:14px 14px 0}
+.coll-head h2{font-family:var(--serif);font-size:17px;font-weight:800}
+.coll-head p{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
+.prog{height:10px;background:var(--line);border-radius:999px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s}
+.coll-sec-head{display:flex;align-items:center;justify-content:space-between;
+  padding:16px 14px 0;font-family:var(--serif);font-weight:800;font-size:15px;color:var(--navy)}
+.coll-sec-head .cnt{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:12px;font-weight:700;color:var(--muted)}
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 14px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;position:relative;text-align:center;padding-bottom:6px}
+.slot img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.slot.locked img{filter:grayscale(1) opacity(.28)}
+.slot .slot-lot{position:absolute;top:5px;left:5px;background:var(--navy);color:#fff;
+  font-size:8px;font-weight:800;padding:2px 5px;border-radius:999px;z-index:2}
+.slot .nm{font-size:9px;font-weight:700;padding:4px 4px 0;line-height:1.2;color:var(--navy)}
+.slot.locked .nm{color:var(--muted);text-transform:uppercase;letter-spacing:.2px;font-size:8px}
+.slot .q{position:absolute;top:32%;left:0;right:0;font-size:24px;color:var(--muted)}
+
+/* cart sheet + modals */
+.sheet-mask{position:fixed;inset:0;background:rgba(11,15,44,.45);z-index:60;
+  opacity:0;pointer-events:none;transition:.2s}
+.sheet-mask.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;transform:translate(-50%,105%);bottom:0;z-index:61;
+  width:100%;max-width:520px;background:var(--card);border-radius:22px 22px 0 0;
+  transition:transform .25s;max-height:82vh;display:flex;flex-direction:column}
+.sheet.open{transform:translate(-50%,0)}
+.sheet-head{padding:16px 18px 8px;display:flex;align-items:center}
+.sheet-head h2{font-family:var(--serif);font-size:17px;font-weight:800}
+.x{margin-left:auto;font-size:20px;color:var(--muted);padding:2px 8px}
+.cart-items{overflow-y:auto;padding:4px 18px;flex:1}
+.ci{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.ci img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.ci .n{font-size:13px;font-weight:700;flex:1;line-height:1.25}
+.ci .p{font-size:13px;font-weight:800;color:var(--blue)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:24px;height:24px;border-radius:8px;background:var(--bg);
+  border:1px solid var(--line);font-weight:800;font-size:14px}
+.qty span{font-size:13px;font-weight:800;min-width:14px;text-align:center}
+.cart-foot{padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
+.total-row{display:flex;font-size:14px;font-weight:700;margin-bottom:10px}
+.total-row .t{margin-left:auto;font-size:18px;font-weight:800;color:var(--navy)}
+.big-btn{width:100%;background:var(--pink);color:#fff;font-size:15.5px;font-weight:800;
+  padding:15px;border-radius:16px}
+.big-btn.blue{background:var(--blue)}
+.big-btn.gold{background:var(--gold);color:var(--navy)}
+.big-btn.ghost{background:var(--bg);color:var(--navy);border:1px solid var(--line)}
+.big-btn:active{transform:scale(.98)}
+.empty-cart{text-align:center;color:var(--muted);font-size:13px;padding:34px 0;font-weight:600}
+
+/* detail modal (also reused for rank table modal) */
+.detail{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:22px}
+.detail.open{display:flex}
+.detail .dm{position:absolute;inset:0;background:rgba(11,15,44,.5)}
+.dcard{position:relative;background:var(--card);border-radius:22px;max-width:400px;width:100%;
+  overflow:hidden;max-height:88vh;overflow-y:auto}
+.dcard img{width:100%;aspect-ratio:1;object-fit:cover}
+.dbody{padding:14px 16px 18px}
+.dbody h2{font-family:var(--serif);font-size:18px;font-weight:800}
+.dbody .tag{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+.catalogue{margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 12px;
+  font-size:12.5px;line-height:1.5;color:var(--navy);font-style:italic}
+.catalogue .byline{display:block;text-align:right;font-size:11px;color:var(--muted);
+  margin-top:6px;font-weight:700;font-style:normal;letter-spacing:.2px}
+.dprice{display:flex;align-items:baseline;gap:8px;margin:12px 0}
+.dprice .now{font-size:22px}
+.rank-rows{margin-top:12px}
+.rank-row{display:flex;align-items:center;justify-content:space-between;padding:9px 4px;
+  border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.rank-row .rn{color:var(--navy)}
+.rank-row .rt{color:var(--muted);font-weight:700}
+.rank-row.cur{background:rgba(255,184,0,.14);border-radius:10px;padding:9px 8px}
+.rank-row.cur .rn{color:var(--navy)}
+
+/* checkout overlay */
+.checkout{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;
+  flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+.checkout.open{display:flex}
+.spinner{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);
+  border-top-color:var(--gold);animation:spin 1s linear infinite;margin-bottom:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ck-msg{font-size:16px;font-weight:800;min-height:44px;max-width:320px}
+.ck-sub{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+
+/* result */
+.result{position:fixed;inset:0;z-index:81;background:var(--bg);display:none;
+  flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;overflow:hidden}
+.result.open{display:flex}
+.res-emoji{font-size:52px}
+.res-h{font-family:var(--serif);font-size:22px;font-weight:800;margin-top:10px}
+.res-order{font-size:12px;color:var(--muted);font-weight:700;margin-top:4px}
+.res-saved{font-size:clamp(26px,8.5vw,46px);font-weight:800;color:var(--pink);margin-top:14px;
+  letter-spacing:-1px;white-space:nowrap}
+.res-saved-cap{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.res-rank{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.res-rank .rk{font-size:13.5px;font-weight:800;color:var(--navy);background:var(--card);
+  border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.rankup-badge{font-size:11.5px;font-weight:800;color:var(--navy);background:var(--gold);
+  padding:5px 10px;border-radius:999px;letter-spacing:.3px;animation:zap .5s}
+.res-life{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:10px 18px;font-size:13px;font-weight:700}
+.res-life b{color:var(--blue)}
+.res-quote{font-size:13px;color:var(--muted);margin-top:14px;font-style:italic;max-width:300px;font-weight:600}
+.res-btns{display:flex;flex-direction:column;gap:9px;margin-top:20px;width:100%;max-width:320px}
+.confetti{position:absolute;top:-12px;font-size:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* share modal */
+.share{position:fixed;inset:0;z-index:82;background:rgba(11,15,44,.55);display:none;
+  align-items:center;justify-content:center;padding:20px}
+.share.open{display:flex}
+.share-card{background:var(--card);border-radius:20px;padding:16px;width:100%;max-width:380px;text-align:center}
+.share-card canvas{width:100%;border-radius:12px;border:1px solid var(--gold)}
+.share-btns{display:flex;gap:8px;margin-top:12px}
+.share-btns .big-btn{font-size:13.5px;padding:12px}
+
+/* footer */
+footer{margin:22px 14px 0;padding:18px;border-radius:18px;background:var(--card);
+  border:1px solid var(--line);text-align:center}
+footer .f1{font-size:13px;font-weight:700;color:var(--navy)}
+footer a.gg{display:inline-block;margin-top:10px;background:var(--blue);color:#fff;
+  font-size:14px;font-weight:800;padding:12px 22px;border-radius:14px;text-decoration:none}
+footer a.gg:active{transform:scale(.97)}
+footer .f2{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.5;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:10px 18px;
+  border-radius:999px;z-index:90;transition:.25s;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-row">
+    <div class="logo">Christeby's<span class="tm">™</span></div>
+    <div class="chip">💰 <span class="amt" id="hdrSaved">$0</span></div>
+    <button class="chip rank-chip" id="hdrRankBtn">🎩 <span class="rk" id="hdrRank">—</span></button>
+    <button class="lang-btn" id="langBtn">中</button>
+    <button class="lang-btn" id="muteBtn">🔊</button>
+    <button class="cart-btn" id="cartBtn">📋<span class="badge" id="cartBadge" style="display:none">0</span></button>
+  </div>
+  <div class="tagline" data-i="hdr_tag"></div>
+</header>
+
+<div class="tabs">
+  <button class="tab on" id="tabShop" data-i="tab_shop"></button>
+  <button class="tab" id="tabColl" data-i="tab_coll"></button>
+</div>
+
+<div id="viewShop">
+  <div class="hero">
+    <div class="stamp">HAMMER TIME</div>
+    <h1 data-i="hero_h"></h1>
+    <p data-i="hero_p"></p>
+  </div>
+  <div class="wing-chips" id="wingChips">
+    <button class="wchip" data-wing="" data-i="wing_all"></button>
+    <button class="wchip" data-wing="art" data-i="wing_art"></button>
+    <button class="wchip" data-wing="food" data-i="wing_food"></button>
+    <button class="wchip" data-wing="tech" data-i="wing_tech"></button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="viewColl" style="display:none">
+  <div class="coll-head">
+    <h2 data-i="coll_h"></h2>
+    <p id="collSub"></p>
+    <div class="prog"><i id="collProg" style="width:0%"></i></div>
+  </div>
+  <div id="collGrid"></div>
+</div>
+
+<footer>
+  <div class="f1" data-i="foot_1"></div>
+  <a class="gg" href="https://gamegen.diy" target="_blank" rel="noopener" data-i="foot_cta"></a>
+  <div class="f2" data-i="foot_2"></div>
+</footer>
+
+<!-- cart / bids -->
+<div class="sheet-mask" id="cartMask"></div>
+<div class="sheet" id="cartSheet">
+  <div class="sheet-head"><h2 data-i="cart_h"></h2><button class="x" id="cartX">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="total-row"><span data-i="cart_total"></span><span class="t" id="cartTotal">$0</span></div>
+    <button class="big-btn gold" id="checkoutBtn" data-i="cart_go"></button>
+  </div>
+</div>
+
+<!-- detail -->
+<div class="detail" id="detail">
+  <div class="dm" id="detailMask"></div>
+  <div class="dcard">
+    <img id="dImg" alt="">
+    <div class="dbody">
+      <h2 id="dName"></h2>
+      <div class="tag" id="dTag"></div>
+      <div class="catalogue">“<span id="dReview"></span>”<span class="byline">— Christeby's Catalogue</span></div>
+      <div class="dprice"><span class="was" id="dWas"></span><span class="now" id="dNow"></span></div>
+      <button class="big-btn blue" id="dAdd" data-i="d_add"></button>
+    </div>
+  </div>
+</div>
+
+<!-- rank table modal (reuses .detail structure) -->
+<div class="detail" id="rankModal">
+  <div class="dm" id="rankMask"></div>
+  <div class="dcard" style="max-width:360px">
+    <div class="dbody">
+      <h2 data-i="rank_h"></h2>
+      <div class="rank-rows" id="rankRows"></div>
+      <button class="big-btn ghost" id="rankClose" data-i="rank_close" style="margin-top:14px"></button>
+    </div>
+  </div>
+</div>
+
+<!-- checkout -->
+<div class="checkout" id="checkout">
+  <div class="spinner"></div>
+  <div class="ck-msg" id="ckMsg"></div>
+  <div class="ck-sub" data-i="ck_sub"></div>
+</div>
+
+<!-- result -->
+<div class="result" id="result">
+  <div class="res-emoji">🔨</div>
+  <div class="res-h" data-i="res_h"></div>
+  <div class="res-order" id="resOrder"></div>
+  <div class="res-saved-cap" style="margin-top:16px" data-i="res_cap"></div>
+  <div class="res-saved" id="resSaved">$0</div>
+  <div class="res-rank" id="resRankRow">
+    <span class="rk" id="resRank"></span>
+    <span class="rankup-badge" id="resRankUp" style="display:none" data-i="rankup_badge"></span>
+  </div>
+  <div class="res-life" id="resLife"></div>
+  <div class="res-quote" id="resQuote"></div>
+  <div class="res-btns">
+    <button class="big-btn" id="shareBtn" data-i="res_share"></button>
+    <button class="big-btn ghost" id="resBack" data-i="res_back"></button>
+  </div>
+</div>
+
+<!-- share -->
+<div class="share" id="share">
+  <div class="share-card">
+    <canvas id="shareCanvas" width="1080" height="1080"></canvas>
+    <div class="share-btns">
+      <button class="big-btn blue" id="dlBtn" data-i="sh_dl"></button>
+      <button class="big-btn ghost" id="shareX" data-i="sh_close"></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [{"id": "banana-duct-taped", "lot": 1, "title_en": "Banana Duct-Taped Slightly Higher", "title_zh": "貼得比較高的香蕉", "artist": "Jort Vandelay", "medium_en": "Banana, duct tape, audacity", "medium_zh": "香蕉、膠帶、膽識", "quote_en": "By raising the banana 14 centimeters, the artist asks: what if up?", "quote_zh": "藝術家把香蕉抬高 14 公分，是在追問：如果往上呢？", "est": 6800000, "price": 7200000, "tier": "priceless", "wing": "art", "img": "img/banana-duct-taped.jpg"}, {"id": "kid-could-do-that", "lot": 2, "title_en": "Untitled (My Kid Could Do That)", "title_zh": "無題（我家小孩也會畫）", "artist": "Mirabelle Ossuary-Finch", "medium_en": "Finger paint on canvas, generational wealth", "medium_zh": "手指畫顏料、畫布、世襲財富", "quote_en": "Your kid did not do that. Your kid lacks the market access.", "quote_zh": "你家小孩畫不出這個。你家小孩沒有市場人脈。", "est": 3200000, "price": 3800000, "tier": "blue-chip", "wing": "art", "img": "img/kid-could-do-that.jpg"}, {"id": "nothing-but-louder", "lot": 3, "title_en": "Nothing, But Louder", "title_zh": "無，但更大聲", "artist": "Quentin Absence", "medium_en": "Air, provenance", "medium_zh": "空氣、來源證明", "quote_en": "The plinth is empty. The waiting list is not.", "quote_zh": "展台是空的。候補名單不是。", "est": 1400000, "price": 1900000, "tier": "acclaimed", "wing": "art", "img": "img/nothing-but-louder.jpg"}, {"id": "dot-red", "lot": 4, "title_en": "Dot (Red)", "title_zh": "點（紅）", "artist": "Solene Marchetti-Vane", "medium_en": "One dot, oil on linen", "medium_zh": "一個點、油彩、亞麻布", "quote_en": "It is not a red dot. It is THE red dot.", "quote_zh": "這不是一個紅點。這是那個紅點。", "est": 9000000, "price": 12000000, "tier": "priceless", "wing": "art", "img": "img/dot-red.jpg"}, {"id": "wifi-router-five-bars", "lot": 5, "title_en": "Five Bars (Study in Trust)", "title_zh": "滿格的信任", "artist": "Baxter Cumulonimbus", "medium_en": "WiFi router, blinking LEDs, unlimited data plan", "medium_zh": "無線路由器、閃爍指示燈、吃到飽方案", "quote_en": "The signal never wavers. Neither does the artist's faith in connectivity as the last true intimacy.", "quote_zh": "訊號從不動搖，就像藝術家對『連線就是親密』的信仰一樣堅定。", "est": 210000, "price": 260000, "tier": "emerging", "wing": "art", "img": "img/wifi-router-five-bars.jpg"}, {"id": "office-stapler-reliquary", "lot": 6, "title_en": "The Office Reliquary", "title_zh": "釘書機聖物盒", "artist": "Prudence Staplewright", "medium_en": "Stapler, staples, quiet resentment", "medium_zh": "釘書機、釘書針、無聲的怨氣", "quote_en": "Every click is a small violence the artist forgives us for.", "quote_zh": "每一次喀嚓，都是藝術家原諒我們的一次小暴行。", "est": 240000, "price": 310000, "tier": "emerging", "wing": "art", "img": "img/office-stapler-reliquary.jpg"}, {"id": "lost-sock-study", "lot": 7, "title_en": "Lost Sock (Study)", "title_zh": "消失的另一隻襪子（研究）", "artist": "Otto Threadgood", "medium_en": "Single grey sock, drywall nail, grief", "medium_zh": "單隻灰襪、牆釘、哀傷", "quote_en": "Where its partner went is not the point. The point is that we all ask.", "quote_zh": "另一隻去哪了不重要，重要的是我們都問過。", "est": 190000, "price": 240000, "tier": "emerging", "wing": "art", "img": "img/lost-sock-study.jpg"}, {"id": "parking-receipt-validated", "lot": 8, "title_en": "Validated", "title_zh": "驗證過的（停車券）", "artist": "Delphine Vouchers-Rey", "medium_en": "Crumpled parking receipt, thermal paper fading in real time", "medium_zh": "揉皺的停車券、感熱紙、正在消失的字跡", "quote_en": "A record that erases itself is the truest kind of honesty.", "quote_zh": "會自己消失的紀錄，才是最誠實的紀錄。", "est": 185000, "price": 230000, "tier": "emerging", "wing": "art", "img": "img/parking-receipt-validated.jpg"}, {"id": "post-it-todo", "lot": 9, "title_en": "Untitled (TODO)", "title_zh": "無題（待辦事項）", "artist": "Casimir Notekeeper", "medium_en": "Post-it note, ballpoint pen, unresolved intention", "medium_zh": "便利貼、原子筆、未完成的意圖", "quote_en": "The task is never named. That is the task.", "quote_zh": "待辦事項寫的是什麼不重要，重要的是它永遠待辦。", "est": 200000, "price": 260000, "tier": "emerging", "wing": "art", "img": "img/post-it-todo.jpg"}, {"id": "airpods-half-pair", "lot": 10, "title_en": "Half Pair", "title_zh": "少一顆的那組", "artist": "Yolanda Buds-Marchetti", "medium_en": "Charging case, one earbud, absence", "medium_zh": "充電盒、一顆耳機、缺席", "quote_en": "Completeness was never the assignment.", "quote_zh": "完整從來不是這件作品的任務。", "est": 260000, "price": 340000, "tier": "emerging", "wing": "art", "img": "img/airpods-half-pair.jpg"}, {"id": "qr-code-menu", "lot": 11, "title_en": "Scan to Feel Something", "title_zh": "掃描以獲得感動", "artist": "Reginald Scanlon-Wu", "medium_en": "Laminated QR code, table tent, longing", "medium_zh": "護貝 QR code、桌卡、渴望", "quote_en": "The code resolves to nothing. The scanning is the artwork.", "quote_zh": "掃了其實沒有連結，掃這個動作本身才是作品。", "est": 220000, "price": 280000, "tier": "emerging", "wing": "art", "img": "img/qr-code-menu.jpg"}, {"id": "traffic-cone-site-visit", "lot": 12, "title_en": "Site Visit", "title_zh": "工地巡禮", "artist": "Marisol Detour", "medium_en": "Traffic cone, caution, institutional critique", "medium_zh": "交通錐、警戒、體制批判", "quote_en": "The cone does not block the path. It IS the path.", "quote_zh": "錐子不是用來擋路的，錐子本身就是路。", "est": 300000, "price": 380000, "tier": "emerging", "wing": "art", "img": "img/traffic-cone-site-visit.jpg"}, {"id": "roomba-pilgrimage", "lot": 13, "title_en": "The Pilgrimage", "title_zh": "朝聖之路（卡住版）", "artist": "Fennimore Dustworth", "medium_en": "Robot vacuum, table leg, futility", "medium_zh": "掃地機器人、桌腳、徒勞", "quote_en": "It has been circling the same leg for six hours. We should all be so devoted.", "quote_zh": "它已經繞著同一根桌腳轉了六小時。我們都該有這種毅力。", "est": 1200000, "price": 1600000, "tier": "acclaimed", "wing": "art", "img": "img/roomba-pilgrimage.jpg"}, {"id": "melted-candle-entropy", "lot": 14, "title_en": "Entropy Study No. 4", "title_zh": "熵之研究第四號", "artist": "Ingrid Waxely-Thorne", "medium_en": "Candle wax, gravity, time", "medium_zh": "蠟、重力、時間", "quote_en": "The candle does not burn. It simply gives up, beautifully.", "quote_zh": "蠟燭沒有燃燒，它只是優雅地放棄了。", "est": 1500000, "price": 2100000, "tier": "acclaimed", "wing": "art", "img": "img/melted-candle-entropy.jpg"}, {"id": "cracked-phone-screen", "lot": 15, "title_en": "Shattuck Variations", "title_zh": "裂痕變奏曲", "artist": "Dashiell Fracture-Combe", "medium_en": "Cracked smartphone screen, spiderweb fracture, warranty void", "medium_zh": "碎裂手機螢幕、蜘蛛網裂紋、保固失效", "quote_en": "Every crack radiates from a single point of contact with reality.", "quote_zh": "每一道裂痕，都是從『現實撞上來』的那一點開始擴散的。", "est": 1100000, "price": 1500000, "tier": "acclaimed", "wing": "art", "img": "img/cracked-phone-screen.jpg"}, {"id": "latte-stain-oat", "lot": 16, "title_en": "Untitled (Oat)", "title_zh": "無題（燕麥拿鐵漬）", "artist": "Persimmon Milquetoast-Grun", "medium_en": "Spilled oat milk latte, canvas, morning regret", "medium_zh": "灑出的燕麥拿鐵、畫布、晨間悔恨", "quote_en": "The stain composes itself. The artist merely failed to hold the cup.", "quote_zh": "污漬自己構圖，藝術家只是剛好沒拿穩杯子。", "est": 1300000, "price": 1800000, "tier": "acclaimed", "wing": "art", "img": "img/latte-stain-oat.jpg"}, {"id": "tangled-charging-cable", "lot": 17, "title_en": "The Knot Problem", "title_zh": "解不開的線", "artist": "Halcyon Cablewright", "medium_en": "Charging cable, tangle, unresolved tension", "medium_zh": "充電線、死結、未解的張力", "quote_en": "No one has ever untangled it. No one ever will. That is the piece.", "quote_zh": "沒有人解開過它，以後也不會。這就是作品本身。", "est": 1000000, "price": 1400000, "tier": "acclaimed", "wing": "art", "img": "img/tangled-charging-cable.jpg"}, {"id": "deflated-exercise-ball", "lot": 18, "title_en": "Rest Day", "title_zh": "休息日", "artist": "Bertram Limpston-Wynne", "medium_en": "Deflated exercise ball, ambition, Tuesday", "medium_zh": "洩氣健身球、野心、星期二", "quote_en": "The ball has given up on cardio. Haven't we all.", "quote_zh": "球已經放棄有氧運動了，我們不也是嗎。", "est": 1600000, "price": 2200000, "tier": "acclaimed", "wing": "art", "img": "img/deflated-exercise-ball.jpg"}, {"id": "fluorescent-tube-hum", "lot": 19, "title_en": "Vertical Hum", "title_zh": "垂直的嗡鳴", "artist": "Electra Humboldt-Fluor", "medium_en": "Fluorescent light tube, wall, low hum", "medium_zh": "日光燈管、牆面、低頻嗡鳴", "quote_en": "It hums a single note that has never once resolved.", "quote_zh": "它嗡嗡作響，那個音從未解決過。", "est": 1800000, "price": 2500000, "tier": "acclaimed", "wing": "art", "img": "img/fluorescent-tube-hum.jpg"}, {"id": "shopping-cart-wheel", "lot": 20, "title_en": "The Fourth Wheel", "title_zh": "第四顆輪子", "artist": "Wendell Axel-Carriage", "medium_en": "Shopping cart, one malfunctioning wheel, chaos theory", "medium_zh": "購物推車、一顆壞掉的輪子、混沌理論", "quote_en": "It pulls left because the universe pulls left. The cart just admits it.", "quote_zh": "它會往左偏，是因為宇宙本來就往左偏，推車只是誠實而已。", "est": 1400000, "price": 1900000, "tier": "acclaimed", "wing": "art", "img": "img/shopping-cart-wheel.jpg"}, {"id": "amazon-boxes-prime", "lot": 21, "title_en": "Prime Condition", "title_zh": "極致狀態（隔日到貨）", "artist": "Priya Boxwood-Sterne", "medium_en": "Unopened cardboard delivery boxes, tape, anticipation", "medium_zh": "未拆封紙箱、膠帶、期待感", "quote_en": "The contents no longer matter. Only the promise of arrival.", "quote_zh": "裡面裝什麼已經不重要了，重要的是『它會來』這件事。", "est": 3400000, "price": 4200000, "tier": "blue-chip", "wing": "art", "img": "img/amazon-boxes-prime.jpg"}, {"id": "treadmill-marathon", "lot": 22, "title_en": "The Marathon", "title_zh": "馬拉松（沒有人在跑）", "artist": "Cormac Treadstone-Vail", "medium_en": "Treadmill, motor, motion without a body", "medium_zh": "跑步機、馬達、沒有身體的運動", "quote_en": "It has run eleven miles today. It has gone nowhere. So have we.", "quote_zh": "它今天已經跑了十一英里，哪裡都沒到。我們也是。", "est": 5200000, "price": 6800000, "tier": "blue-chip", "wing": "art", "img": "img/treadmill-marathon.jpg"}, {"id": "crushed-soda-can", "lot": 23, "title_en": "Impact Study", "title_zh": "撞擊研究", "artist": "Genevieve Crushendo", "medium_en": "Crushed aluminum can, the artist's own footprint, closure", "medium_zh": "被踩扁的鋁罐、藝術家本人的腳印、了結", "quote_en": "The crush was decisive. Everything after has been commentary.", "quote_zh": "那一腳踩得很果斷，之後的一切都只是註解。", "est": 3800000, "price": 5100000, "tier": "blue-chip", "wing": "art", "img": "img/crushed-soda-can.jpg"}, {"id": "protein-powder-continent", "lot": 24, "title_en": "New Territories", "title_zh": "新大陸（乳清蛋白版）", "artist": "Atticus Wheyfield", "medium_en": "Spilled whey protein powder, gym floor, cartography", "medium_zh": "灑出的乳清蛋白粉、健身房地板、製圖學", "quote_en": "The spill maps a continent no one asked for and everyone recognizes.", "quote_zh": "灑出來的粉末畫出了一塊沒人要求、卻人人都認得的大陸。", "est": 4600000, "price": 6200000, "tier": "blue-chip", "wing": "art", "img": "img/protein-powder-continent.jpg"}, {"id": "blank-powerpoint-slide", "lot": 25, "title_en": "Slide 1 of 47", "title_zh": "第 1 頁，共 47 頁", "artist": "Solange Bulletpoint-Hume", "medium_en": "Projected slide, blank, corporate silence", "medium_zh": "投影片、空白、企業式沉默", "quote_en": "There were forty-six more. We will never see them. That is the mercy.", "quote_zh": "後面還有四十六頁，我們永遠不會看到，這是一種慈悲。", "est": 3200000, "price": 4400000, "tier": "blue-chip", "wing": "art", "img": "img/blank-powerpoint-slide.jpg"}, {"id": "stress-ball-bronze", "lot": 26, "title_en": "Squeeze (Cast)", "title_zh": "捏一下（鑄銅版）", "artist": "Ferdinand Stressley-Combe", "medium_en": "Bronze, cast from a stress ball mid-squeeze", "medium_zh": "青銅、以捏扁瞬間的紓壓球翻模鑄造", "quote_en": "The artist froze a single squeeze in bronze so the anxiety could outlive us.", "quote_zh": "藝術家把捏一下的瞬間鑄成青銅，讓焦慮活得比我們都久。", "est": 5800000, "price": 7500000, "tier": "blue-chip", "wing": "art", "img": "img/stress-ball-bronze.jpg"}, {"id": "wilted-office-plant", "lot": 27, "title_en": "Q3 Growth", "title_zh": "第三季成長", "artist": "Odalys Q3-Fernsby", "medium_en": "Wilted office plant, gold pot, unmet targets", "medium_zh": "枯萎的辦公室植物、金色花盆、未達標的業績", "quote_en": "It was watered exactly as often as it was noticed.", "quote_zh": "它被澆水的頻率，剛好等於被注意到的頻率。", "est": 3900000, "price": 5300000, "tier": "blue-chip", "wing": "art", "img": "img/wilted-office-plant.jpg"}, {"id": "ai-chatbot-transcript", "lot": 28, "title_en": "I Am Not a Robot (Diptych)", "title_zh": "我不是機器人（雙聯作）", "artist": "Cassius Neural-Whitfield", "medium_en": "Printed chatbot transcript, gold leaf, existential dread", "medium_zh": "列印的聊天機器人對話紀錄、金箔、存在焦慮", "quote_en": "Neither party in this conversation is certain it exists. That is the sublime.", "quote_zh": "對話裡沒有一方確定自己存在，這就是崇高。", "est": 10500000, "price": 13800000, "tier": "priceless", "wing": "art", "img": "img/ai-chatbot-transcript.jpg"}, {"id": "burnt-marshmallow", "lot": 29, "title_en": "Campfire Requiem", "title_zh": "營火安魂曲", "artist": "Marlowe Singemore", "medium_en": "One burnt marshmallow, ash, childhood", "medium_zh": "一顆烤焦的棉花糖、灰燼、童年", "quote_en": "It caught fire the moment we looked away. So did everything good.", "quote_zh": "我們一移開視線它就燒焦了，所有美好的事物都是這樣。", "est": 9600000, "price": 12400000, "tier": "priceless", "wing": "art", "img": "img/burnt-marshmallow.jpg"}, {"id": "umbrella-indoors", "lot": 30, "title_en": "Bad Luck (Interior)", "title_zh": "厄運（室內版）", "artist": "Perpetua Jinxley-Rain", "medium_en": "Opened umbrella, superstition, gallery ceiling", "medium_zh": "撐開的雨傘、迷信、美術館天花板", "quote_en": "The artist opened it indoors on purpose. Someone had to take the risk for us.", "quote_zh": "藝術家故意在室內撐開它，總要有人替我們承擔這個風險。", "est": 11200000, "price": 14900000, "tier": "priceless", "wing": "art", "img": "img/umbrella-indoors.jpg"}, {"id": "popsicle-puddle", "lot": 31, "title_en": "Popsicle (Puddle Study)", "title_zh": "冰棒（融化研究）", "artist": "Sorrel Popsicola-Vance", "medium_en": "Melted popsicle, wooden stick, cast resin", "medium_zh": "融化的冰棒、木棒、鑄樹脂", "quote_en": "It melted exactly once, and the artist made sure it would never do it again.", "quote_zh": "它只融化過一次，藝術家確保它再也不會融化第二次。", "est": 210000, "price": 270000, "tier": "emerging", "wing": "art", "img": "img/popsicle-puddle.jpg"}, {"id": "towel-tower", "lot": 32, "title_en": "Tower of Terry", "title_zh": "毛巾塔", "artist": "Trudy Terrycloth-Byrne", "medium_en": "Folded gym towels, stacked, discipline", "medium_zh": "折疊健身毛巾、堆疊、自律", "quote_en": "Each fold represents a rep the artist did not actually complete.", "quote_zh": "每一次摺疊，都代表藝術家沒有真的做完的一下訓練。", "est": 1200000, "price": 1600000, "tier": "acclaimed", "wing": "art", "img": "img/towel-tower.jpg"}, {"id": "air-dancer-deflated", "lot": 33, "title_en": "Wind Rest", "title_zh": "風的休息", "artist": "Balthazar Windloose-Farr", "medium_en": "Inflatable tube dancer, deflated, stillness", "medium_zh": "充氣舞偶、洩氣、靜止", "quote_en": "For once, it is not waving at anyone. We should learn from it.", "quote_zh": "它終於不用對誰揮手了，我們該向它學習。", "est": 3600000, "price": 4800000, "tier": "blue-chip", "wing": "art", "img": "img/air-dancer-deflated.jpg"}, {"id": "gravel-pile", "lot": 34, "title_en": "Untitled Terrain", "title_zh": "無題地形", "artist": "Marguerite Gravelle-Ashcombe", "medium_en": "Landscaping gravel, floor, elevation", "medium_zh": "造景碎石、地板、海拔", "quote_en": "It is the only honest topography in the building.", "quote_zh": "這是這棟建築裡唯一誠實的地形。", "est": 260000, "price": 340000, "tier": "emerging", "wing": "art", "img": "img/gravel-pile.jpg"}, {"id": "spaghetti-one-noodle", "lot": 35, "title_en": "One Noodle", "title_zh": "一根麵", "artist": "Linus Alfredo-Thorne", "medium_en": "Single strand of spaghetti, ceramic plate, restraint", "medium_zh": "一根義大利麵、瓷盤、克制", "quote_en": "The artist plated one noodle and called it a self-portrait.", "quote_zh": "藝術家只擺了一根麵，並稱之為自畫像。", "est": 1500000, "price": 2000000, "tier": "acclaimed", "wing": "art", "img": "img/spaghetti-one-noodle.jpg"}, {"id": "fitness-tracker-zero", "lot": 36, "title_en": "Zero (Self Portrait)", "title_zh": "零（自畫像）", "artist": "Petra Stepcount-Nyle", "medium_en": "Fitness tracker screen, projected large, shame", "medium_zh": "健身手環螢幕、放大投影、羞愧", "quote_en": "Zero steps. Infinite reflection.", "quote_zh": "零步數，無限的自我反省。", "est": 9800000, "price": 12900000, "tier": "priceless", "wing": "art", "img": "img/fitness-tracker-zero.jpg"}, {"id": "manchu-han-imperial-feast", "lot": 37, "title_en": "The Manchu Han Imperial Feast (All 108 Courses, None Of Which You Can Finish)", "title_zh": "滿漢全席全席（108道菜，沒有一道你吃得完）", "artist": "The Fortune Banquet Collective", "medium_en": "108 dishes, three days of labor, one Instagram story", "medium_zh": "108道菜、三天工時、換來一則限時動態", "quote_en": "History's most extravagant meal, now available on Tuesday.", "quote_zh": "史上最鋪張的一頓飯，現在週二也點得到。", "est": 410000, "price": 498000, "tier": "priceless", "wing": "food", "img": "img/manchu-han-imperial-feast.jpg"}, {"id": "white-truffle-hoard", "lot": 38, "title_en": "Le Trésor Blanc (White Truffle, By The Kilo, By The Regret)", "title_zh": "白色寶藏（白松露論公斤秤，論後悔算）", "artist": "Atelier Vionnet Truffault", "medium_en": "1.1kg Alba white truffle, a microplane, your rent money", "medium_zh": "1.1公斤艾巴白松露、一支刨刀、你的房租", "quote_en": "Shaved tableside so you may watch your net worth aerosolize.", "quote_zh": "現場桌邊刨削，讓您親眼看著身家化為粉塵。", "est": 142000, "price": 186000, "tier": "priceless", "wing": "food", "img": "img/white-truffle-hoard.jpg"}, {"id": "gold-leaf-caviar-tower", "lot": 39, "title_en": "Caviar, But It's Wearing Jewelry (24K Gold Leaf Service)", "title_zh": "戴著首飾的魚子醬（24K金箔禮遇）", "artist": "House of Sturgeon & Salt", "medium_en": "Almas caviar, mother-of-pearl spoon, edible gold leaf, your fiduciary's disapproval", "medium_zh": "皇家魚子醬、珍珠母匙、可食用金箔、理財顧問的皺眉", "quote_en": "The gold does nothing for the flavor. It does everything for the story.", "quote_zh": "金箔對味道毫無幫助，對故事卻無所不能。", "est": 178000, "price": 215000, "tier": "priceless", "wing": "food", "img": "img/gold-leaf-caviar-tower.jpg"}, {"id": "a5-wagyu-tomahawk", "lot": 40, "title_en": "A5 Wagyu Tomahawk (Marbled Like Your Excuses)", "title_zh": "A5和牛戰斧（油花多得跟你的藉口一樣）", "artist": "Chef Otto Marrowquist", "medium_en": "1.8kg A5 Kagoshima tomahawk, binchotan char, tableside carving", "medium_zh": "1.8公斤A5鹿兒島戰斧牛排、備長炭炙燒、桌邊分切", "quote_en": "Each bite melts. Your savings account follows shortly after.", "quote_zh": "每一口都在融化。您的存款緊隨其後。", "est": 36000, "price": 48000, "tier": "blue-chip", "wing": "food", "img": "img/a5-wagyu-tomahawk.jpg"}, {"id": "bluefin-otoro-block", "lot": 41, "title_en": "Otoro, Whole Block (The Belly Of The Beast, Literally)", "title_zh": "整塊黑鮪魚大腹（字面意義上的野獸腹部）", "artist": "Chef Kenji Umami-Vance", "medium_en": "4kg bluefin tuna belly, single ice block, one very nervous auctioneer", "medium_zh": "4公斤黑鮪魚大腹、單一冰塊保鮮、一位非常緊張的拍賣官", "quote_en": "Flown in this morning by a fish with a better travel budget than you.", "quote_zh": "今早直送，這條魚的差旅預算比你還高。", "est": 47000, "price": 62000, "tier": "blue-chip", "wing": "food", "img": "img/bluefin-otoro-block.jpg"}, {"id": "whole-imperial-lobster-feast", "lot": 42, "title_en": "Le Homard Impérial (Six Lobsters, One Table, Zero Chill)", "title_zh": "帝王龍蝦宴（六隻龍蝦，一張桌，零冷靜）", "artist": "The Crustacean Bureau", "medium_en": "Six whole Nova Scotia lobsters, drawn butter fountain, existential dread", "medium_zh": "六隻整隻新斯科細亞龍蝦、奶油噴泉、存在主義式恐慌", "quote_en": "Serves four. Humbles everyone.", "quote_zh": "四人份的量，全桌的謙卑。", "est": 27500, "price": 34000, "tier": "blue-chip", "wing": "food", "img": "img/whole-imperial-lobster-feast.jpg"}, {"id": "beluga-caviar-service", "lot": 43, "title_en": "Beluga, The Original Flex (Tin Of Reckless Confidence)", "title_zh": "貝魯加魚子醬（一罐魯莽自信）", "artist": "The Roe Exchange", "medium_en": "1kg tin Beluga caviar, blini, crème fraîche, financial recklessness", "medium_zh": "1公斤貝魯加魚子醬罐、薄煎餅、法式酸奶油、財務衝動", "quote_en": "Each pearl represents a decision you will not be making twice.", "quote_zh": "每一顆魚子都代表一個您不會做第二次的決定。", "est": 44000, "price": 58000, "tier": "blue-chip", "wing": "food", "img": "img/beluga-caviar-service.jpg"}, {"id": "buddha-jumps-over-the-wall", "lot": 44, "title_en": "Buddha Jumps Over The Wall (He Had Reasons)", "title_zh": "佛跳牆（他跳是有原因的）", "artist": "Chef Lucienne Poachard", "medium_en": "Abalone, sea cucumber, shark fin substitute, 18 other ingredients, one clay jar, three days of simmering", "medium_zh": "鮑魚、海參、魚翅替代品、另外18種食材、一只陶罐、三天文火慢燉", "quote_en": "Legend says the aroma alone converted a monk. We believe it.", "quote_zh": "傳說光聞香氣就讓和尚破戒。我們選擇相信。", "est": 24000, "price": 31000, "tier": "blue-chip", "wing": "food", "img": "img/buddha-jumps-over-the-wall.jpg"}, {"id": "foie-gras-terrine-reserve", "lot": 45, "title_en": "Foie Gras Terrine (Ethically Complicated, Extremely Delicious)", "title_zh": "鵝肝醬凍派（道德掙扎，極致美味）", "artist": "Atelier Foie et Fortune", "medium_en": "Duck liver terrine, sauternes gelée, brioche, mild guilt", "medium_zh": "鴨肝凍派、蘇玳貴腐酒凍、布里歐許、一絲愧疚", "quote_en": "We do not discuss how it's made. We discuss how it tastes.", "quote_zh": "我們不談製程，只談口感。", "est": 6100, "price": 8200, "tier": "acclaimed", "wing": "food", "img": "img/foie-gras-terrine-reserve.jpg"}, {"id": "alaskan-king-crab-tower", "lot": 46, "title_en": "King Crab Tower (Engineered Like A Small Building)", "title_zh": "帝王蟹塔（結構堪比小型建築）", "artist": "The Tidal Larder", "medium_en": "1.2kg Alaskan king crab legs, citrus butter, architectural ambition", "medium_zh": "1.2公斤阿拉斯加帝王蟹腳、柑橘奶油、建築野心", "quote_en": "Structurally sound. Financially less so.", "quote_zh": "結構上很穩固，財務上不太穩固。", "est": 4800, "price": 6400, "tier": "acclaimed", "wing": "food", "img": "img/alaskan-king-crab-tower.jpg"}, {"id": "vintage-champagne-magnum", "lot": 47, "title_en": "Vintage Champagne, Magnum (Bubbles With A Backstory)", "title_zh": "年份香檳，超大瓶裝（有身世的氣泡）", "artist": "Domaine Bulle & Regret", "medium_en": "1.5L magnum, single vintage, cellar-aged, one very good story for the toast", "medium_zh": "1.5公升超大瓶、單一年份、窖藏陳釀、敬酒詞自帶故事", "quote_en": "Every bubble took decades to become this disappointed in your budget.", "quote_zh": "每一顆氣泡都花了幾十年，才學會嫌棄您的預算。", "est": 13000, "price": 18500, "tier": "acclaimed", "wing": "food", "img": "img/vintage-champagne-magnum.jpg"}, {"id": "kobe-sashimi-selection", "lot": 48, "title_en": "Kobe Beef, Served Raw (Because Cooking It Would Be Rude)", "title_zh": "神戶牛生食盛盤（煮熟太失禮）", "artist": "The Marbling Society", "medium_en": "Thin-sliced Kobe beef sashimi, yuzu ponzu, gold flake garnish", "medium_zh": "薄切神戶牛生肉片、柚子醋、金箔點綴", "quote_en": "It dissolves before you can regret the price.", "quote_zh": "還來不及後悔價格，它就先融化了。", "est": 7200, "price": 9800, "tier": "acclaimed", "wing": "food", "img": "img/kobe-sashimi-selection.jpg"}, {"id": "michelin-tasting-menu-omakase", "lot": 49, "title_en": "The 19-Course Tasting Menu (You Will Not Remember Course 7)", "title_zh": "19道套餐（你不會記得第7道是什麼）", "artist": "Chef Bellamy Reduction", "medium_en": "19 courses, four hours, one bathroom break, zero regrets until the bill", "medium_zh": "19道菜、四小時、一次如廁機會、直到帳單來之前零悔意", "quote_en": "Each course is smaller than the last. The bill is not.", "quote_zh": "每一道菜都比上一道小，帳單可不會跟著縮水。", "est": 16500, "price": 22000, "tier": "acclaimed", "wing": "food", "img": "img/michelin-tasting-menu-omakase.jpg"}, {"id": "aged-balsamic-tradizionale", "lot": 50, "title_en": "25-Year Balsamic (Vinegar That Went To Finishing School)", "title_zh": "25年巴薩米克醋（讀過貴族學校的醋）", "artist": "Casa del Aceto Nero", "medium_en": "100ml bottle, 25-year Tradizionale, wooden barrel aged, three drops per dish", "medium_zh": "100ml瓶裝、25年傳統釀造、木桶陳年、每道菜限滴三滴", "quote_en": "It is, technically, still vinegar. Please do not say that at the table.", "quote_zh": "嚴格來說它還是醋。麻煩餐桌上別這樣講。", "est": 1900, "price": 2800, "tier": "emerging", "wing": "food", "img": "img/aged-balsamic-tradizionale.jpg"}, {"id": "saffron-by-the-gram", "lot": 51, "title_en": "Saffron, By The Gram (The World's Most Expensive Seasoning, Allegedly)", "title_zh": "番紅花，論克秤（號稱世界最貴的調味料）", "artist": "Saffron & Sons Provisioning", "medium_en": "5g hand-picked saffron threads, glass vial, wax seal", "medium_zh": "5克手摘番紅花絲、玻璃瓶、火漆封印", "quote_en": "It takes 150 flowers to fill this vial. It takes one dish to lose it.", "quote_zh": "150朵花才裝滿這一小瓶，一道菜就能把它花光。", "est": 950, "price": 1400, "tier": "emerging", "wing": "food", "img": "img/saffron-by-the-gram.jpg"}, {"id": "aged-puerh-tea-cake", "lot": 52, "title_en": "Aged Pu-erh Cake (A Retirement Plan You Can Drink)", "title_zh": "陳年普洱茶餅（一份可以喝的退休金）", "artist": "The Fermentation Ministry", "medium_en": "357g compressed pu-erh cake, 30-year cellar aging, bamboo wrapper, appreciating asset", "medium_zh": "357克壓製普洱茶餅、窖藏30年、竹葉包裝、持續增值中的資產", "quote_en": "Drink slowly. It's worth more than your car by the gram.", "quote_zh": "請慢慢喝。它論克的價值比你的車還高。", "est": 2400, "price": 3600, "tier": "emerging", "wing": "food", "img": "img/aged-puerh-tea-cake.jpg"}, {"id": "iberico-bellota-leg", "lot": 53, "title_en": "Jamón Ibérico de Bellota (A Whole Leg Of Commitment)", "title_zh": "伊比利橡實火腿（一整隻腿的決心）", "artist": "Ibérico Study Group", "medium_en": "Whole acorn-fed Ibérico ham leg, hand-carving stand, 36-month cure", "medium_zh": "整隻橡實飼養伊比利火腿、手工切割架、36個月熟成", "quote_en": "The pig ate better than most people. So will you, briefly.", "quote_zh": "這頭豬吃得比大多數人都好。你也將如此，只是短暫。", "est": 3300, "price": 4800, "tier": "emerging", "wing": "food", "img": "img/iberico-bellota-leg.jpg"}, {"id": "fresh-matsutake-prime-grade", "lot": 54, "title_en": "Matsutake, Prime Grade (Mushrooms With A Publicist)", "title_zh": "頂級松茸（有公關團隊的菇）", "artist": "Pinewood Foraging Society", "medium_en": "Grade-A fresh matsutake, cedar box, individually wrapped in rice paper", "medium_zh": "特A級新鮮松茸、檜木盒、逐支米紙包裝", "quote_en": "Grown wild. Priced domesticated.", "quote_zh": "野生長成，價格卻乖巧不起來。", "est": 1450, "price": 2100, "tier": "emerging", "wing": "food", "img": "img/fresh-matsutake-prime-grade.jpg"}, {"id": "hifi-audiophile-system", "lot": 55, "title_en": "The Reference Listening System (Two Speakers, One Amplifier, Zero Compromises)", "title_zh": "旗艦聆聽系統（兩支喇叭、一台擴大機、零妥協）", "artist": "The Bitrate Ministry", "medium_en": "Hand-built floor-standing speakers, Class-A monoblock amplifiers, oxygen-free copper cabling, a room specifically tuned for this purpose", "medium_zh": "手工落地喇叭、A類單聲道後級擴大機、無氧銅訊號線、一整間為此調校的聆聽室", "quote_en": "You will hear the recording engineer's third cup of coffee.", "quote_zh": "您將聽見錄音師喝下的第三杯咖啡。", "est": 61000, "price": 78000, "tier": "priceless", "wing": "tech", "img": "img/hifi-audiophile-system.jpg"}, {"id": "8k-flagship-television", "lot": 56, "title_en": "98-Inch 8K Display (Technically A Television, Spiritually A Skylight)", "title_zh": "98吋8K顯示器（名為電視，實為天窗）", "artist": "Lumen Array Works", "medium_en": "98-inch 8K micro-LED panel, mini-LED backlight array, wall-mount bracket rated for structural concern", "medium_zh": "98吋8K Micro-LED面板、Mini-LED背光陣列、承重堪憂的壁掛架", "quote_en": "You will not watch television on this. You will experience the concept of resolution.", "quote_zh": "您不是在看電視，您是在體驗『解析度』這個概念本身。", "est": 49500, "price": 64000, "tier": "priceless", "wing": "tech", "img": "img/8k-flagship-television.jpg"}, {"id": "full-frame-super-telephoto-bundle", "lot": 57, "title_en": "Full-Frame Body + 600mm Super-Telephoto (For Photographing Things You Could Just Walk Closer To)", "title_zh": "全片幅機身＋600mm超望遠鏡頭（用來拍你其實可以走近一點的東西）", "artist": "Nordwood Optics Guild", "medium_en": "Full-frame mirrorless body, 600mm f/4 super-telephoto lens, carbon fiber tripod, a bird that has no idea any of this happened", "medium_zh": "全片幅無反機身、600mm f/4超望遠鏡頭、碳纖維腳架、一隻完全不知情的鳥", "quote_en": "Captures detail no human eye can see, and no human wallet can recover from.", "quote_zh": "捕捉肉眼看不見的細節，也捕捉錢包回不去的現實。", "est": 41000, "price": 52000, "tier": "priceless", "wing": "tech", "img": "img/full-frame-super-telephoto-bundle.jpg"}, {"id": "vr-cinema-rig", "lot": 58, "title_en": "The Full-Immersion VR Rig (Headset, Haptic Suit, Omnidirectional Treadmill)", "title_zh": "全沉浸VR套裝（頭顯、觸覺背心、全向跑步機）", "artist": "Haptic & Halo Labs", "medium_en": "4K-per-eye headset, full-body haptic suit, omnidirectional treadmill, a living room now entirely dedicated to this", "medium_zh": "單眼4K頭顯、全身觸覺背心、全向跑步機、一整個從此被佔用的客廳", "quote_en": "Reality is optional. The monthly software subscription is not.", "quote_zh": "現實是選配，月費訂閱制才是標配。", "est": 18200, "price": 24000, "tier": "blue-chip", "wing": "tech", "img": "img/vr-cinema-rig.jpg"}, {"id": "cinema-drone-rig", "lot": 59, "title_en": "Cinema Drone (Gimbal Stabilized, Neighbor-Alarming)", "title_zh": "電影級空拍機（雲台穩定、鄰居警戒等級）", "artist": "The Render Farm Collective", "medium_en": "8K cinema camera drone, triple-axis gimbal, six rotors, a permit you probably do not have", "medium_zh": "8K電影級空拍機、三軸雲台、六軸旋翼、一張您大概沒申請的飛行許可", "quote_en": "Captures cinematic aerial footage of your neighborhood's collective concern.", "quote_zh": "完美捕捉您整個社區的集體不安，以電影級運鏡呈現。", "est": 16400, "price": 21000, "tier": "blue-chip", "wing": "tech", "img": "img/cinema-drone-rig.jpg"}, {"id": "laser-home-theater-projector", "lot": 60, "title_en": "4K Laser Home Theater Projector (Turns Your Living Room Into A Zoning Violation)", "title_zh": "4K雷射家庭劇院投影機（把客廳變成違建等級的存在）", "artist": "The Framerate Society", "medium_en": "4K tri-laser projector, 3000 ANSI lumens, 150-inch acoustic-transparent screen, a mortgage on your ceiling", "medium_zh": "4K三色雷射投影機、3000流明、150吋聲透幕、天花板的隱形房貸", "quote_en": "Cinema-grade contrast, delivered directly to whichever wall regrets it least.", "quote_zh": "影院級對比度，直接投射到最不會後悔的那面牆上。", "est": 15000, "price": 19500, "tier": "blue-chip", "wing": "tech", "img": "img/laser-home-theater-projector.jpg"}, {"id": "maxed-gaming-laptop", "lot": 61, "title_en": "The Fully-Loaded Gaming Laptop (Every Option Checked, Every Fan Screaming)", "title_zh": "全選配電競筆電（每個選項都打勾、每顆風扇都在尖叫）", "artist": "Thermal Throttle House", "medium_en": "Flagship mobile GPU, 240Hz OLED panel, liquid metal cooling, a battery life measured in minutes", "medium_zh": "旗艦行動顯卡、240Hz OLED面板、液態金屬散熱、以分鐘計算的電池續航", "quote_en": "Portable in the sense that it technically has a handle.", "quote_zh": "所謂『可攜式』，是指它技術上確實有個把手。", "est": 14600, "price": 18800, "tier": "blue-chip", "wing": "tech", "img": "img/maxed-gaming-laptop.jpg"}, {"id": "flagship-console-limited-edition", "lot": 62, "title_en": "Console, Limited Edition (Same Games, Different Ego)", "title_zh": "限量版遊戲主機（遊戲一樣，面子不一樣）", "artist": "The Overclock Guild", "medium_en": "Numbered limited-edition console, custom faceplate, a collector's box you will never open", "medium_zh": "編號限定主機、客製面板、一個你永遠捨不得拆封的收藏盒", "quote_en": "It plays the exact same games as the $500 version. That is not the point.", "quote_zh": "它跟499美元版玩的遊戲完全一樣。但那不是重點。", "est": 13900, "price": 18200, "tier": "blue-chip", "wing": "tech", "img": "img/flagship-console-limited-edition.jpg"}, {"id": "flagship-smartphone-max", "lot": 63, "title_en": "Flagship Smartphone, Maximum Storage (You Will Use 40GB Of It)", "title_zh": "旗艦手機頂規版（你實際只會用到40GB）", "artist": "Pixel Density Bureau", "medium_en": "2TB internal storage, titanium frame, a camera system that photographs better than you can compose", "medium_zh": "2TB內建儲存、鈦金屬邊框、比你構圖能力還強的相機系統", "quote_en": "Ships with more storage than most people's entire digital life requires.", "quote_zh": "出廠儲存空間，比大多數人一輩子的數位人生還多。", "est": 6300, "price": 8200, "tier": "acclaimed", "wing": "tech", "img": "img/flagship-smartphone-max.jpg"}, {"id": "foldable-flagship-phone", "lot": 64, "title_en": "The Foldable Flagship (A Crease You Will Learn To Love)", "title_zh": "旗艦折疊機（一道你會慢慢愛上的摺痕）", "artist": "Hinge & Halo Works", "medium_en": "Foldable OLED panel, titanium hinge rated for 400,000 folds, a screen protector you will apply incorrectly", "medium_zh": "可折疊OLED面板、鈦金屬鉸鏈、標榜40萬次耐折、一張你一定貼歪的保護貼", "quote_en": "Folds in half. Your resale value folds with it.", "quote_zh": "可以對折，轉賣價值也跟著一起對折。", "est": 7400, "price": 9600, "tier": "acclaimed", "wing": "tech", "img": "img/foldable-flagship-phone.jpg"}, {"id": "flagship-gpu", "lot": 65, "title_en": "The Flagship Graphics Card (Renders Frames, Requires Its Own Power Grid)", "title_zh": "旗艦顯卡（渲染畫面，自備獨立電網等級用電量）", "artist": "The Refresh Rate Collective", "medium_en": "32GB VRAM, triple-slot cooling, a power draw that dims the hallway lights", "medium_zh": "32GB顯示記憶體、三槽散熱、開機會讓走廊燈變暗的耗電量", "quote_en": "Built for 8K gaming. Also built to justify upgrading your entire electrical panel.", "quote_zh": "為8K遊戲而生，也順便讓你有理由把家裡電箱整組換新。", "est": 9600, "price": 12400, "tier": "acclaimed", "wing": "tech", "img": "img/flagship-gpu.jpg"}, {"id": "8tb-nvme-ssd", "lot": 66, "title_en": "8TB NVMe SSD (Enough Space To Never Delete Anything Again)", "title_zh": "8TB NVMe固態硬碟（大到讓你從此不用刪檔案）", "artist": "Bandwidth Baron Workshop", "medium_en": "8TB PCIe Gen5 NVMe drive, integrated heatsink, read speeds faster than your decision-making", "medium_zh": "8TB PCIe Gen5 NVMe硬碟、內建散熱片、讀取速度比你的決策速度還快", "quote_en": "You will fill it within a year. You will not know with what.", "quote_zh": "一年內就會被你塞滿，連你自己都說不清塞了什麼。", "est": 5100, "price": 6800, "tier": "acclaimed", "wing": "tech", "img": "img/8tb-nvme-ssd.jpg"}, {"id": "ultrawide-curved-oled-monitor", "lot": 67, "title_en": "49-Inch Curved OLED Monitor (Peripheral Vision Now Mandatory)", "title_zh": "49吋曲面OLED螢幕（周邊視野從此變成必需品）", "artist": "Curveline Display Guild", "medium_en": "49-inch curved OLED panel, 240Hz refresh, a desk you will need to buy separately to fit it", "medium_zh": "49吋曲面OLED面板、240Hz更新率、需要另外買一張桌子才裝得下", "quote_en": "One monitor. Two windows open. Still not enough.", "quote_zh": "一台螢幕，開兩個視窗，還是覺得不夠用。", "est": 5700, "price": 7400, "tier": "acclaimed", "wing": "tech", "img": "img/ultrawide-curved-oled-monitor.jpg"}, {"id": "ram-kit-128gb-ddr5", "lot": 68, "title_en": "128GB DDR5 Memory Kit (For Never Closing A Tab Again)", "title_zh": "128GB DDR5記憶體套裝（讓你從此不用關分頁）", "artist": "Copper Coil Atelier", "medium_en": "128GB DDR5 quad-channel kit, RGB heat spreaders, the confidence of 300 open browser tabs", "medium_zh": "128GB DDR5四通道套條、RGB散熱片、支撐300個分頁的底氣", "quote_en": "You do not need this much memory. You will buy it anyway.", "quote_zh": "你其實不需要這麼多記憶體，但你還是會買。", "est": 2050, "price": 2800, "tier": "emerging", "wing": "tech", "img": "img/ram-kit-128gb-ddr5.jpg"}, {"id": "artisan-mechanical-keyboard", "lot": 69, "title_en": "The Artisan Mechanical Keyboard (Hand-Lubed Switches, Unbearable Smugness)", "title_zh": "手工客製機械鍵盤（手工潤滑軸體、難以忍受的優越感）", "artist": "The Backlight Consortium", "medium_en": "Hot-swappable hand-lubed switches, CNC-milled aluminum case, a typing sound your coworkers will silently resent", "medium_zh": "熱插拔手工潤滑軸體、CNC鋁合金外殼、同事會默默記恨的打字聲", "quote_en": "Every keystroke sounds like a decision you stand by.", "quote_zh": "每一次敲擊，都像是你堅定不移的宣言。", "est": 2300, "price": 3200, "tier": "emerging", "wing": "tech", "img": "img/artisan-mechanical-keyboard.jpg"}, {"id": "flagship-smartwatch", "lot": 70, "title_en": "The Flagship Smartwatch (Tracks Everything, Judges Silently)", "title_zh": "旗艦智慧手錶（什麼都追蹤，默默地評判你）", "artist": "The Cadence Instrument Co.", "medium_en": "Titanium case, dual-frequency GPS, a sleep score that will disappoint you every morning", "medium_zh": "鈦金屬錶殼、雙頻GPS、每天早上都讓你失望的睡眠分數", "quote_en": "It knows your heart rate. It will not comment on your life choices. Yet.", "quote_zh": "它知道你的心率，暫時還不對你的人生選擇發表意見。", "est": 1900, "price": 2600, "tier": "emerging", "wing": "tech", "img": "img/flagship-smartwatch.jpg"}, {"id": "robot-vacuum-flagship", "lot": 71, "title_en": "The Flagship Robot Vacuum (Self-Emptying, Self-Righteous)", "title_zh": "旗艦掃地機器人（自動集塵，自帶優越感）", "artist": "The Autonomy Workshop", "medium_en": "LiDAR mapping, self-emptying base, mop-and-vacuum combo, a personality it was not supposed to develop", "medium_zh": "LiDAR測繪、自動集塵基座、掃拖二合一、一個原本不該養成的個性", "quote_en": "Maps your entire home. Judges your entire home.", "quote_zh": "掃描你家每個角落，也順便評論你家每個角落。", "est": 2700, "price": 3600, "tier": "emerging", "wing": "tech", "img": "img/robot-vacuum-flagship.jpg"}, {"id": "flagship-action-camera", "lot": 72, "title_en": "The Flagship Action Camera (8K Footage Of Your One Attempt)", "title_zh": "旗艦運動相機（用8K畫質記錄你唯一的一次嘗試）", "artist": "The Kinetic Frame Society", "medium_en": "8K60 sensor, ten-stop stabilization, waterproof to depths you will never personally visit", "medium_zh": "8K60畫質感光元件、十級防手震、防水深度遠超你這輩子會去的地方", "quote_en": "Captures every angle of the moment you almost didn't survive.", "quote_zh": "完整記錄你那次差點沒撐過去的瞬間，每個角度都不放過。", "est": 1350, "price": 1900, "tier": "emerging", "wing": "tech", "img": "img/flagship-action-camera.jpg"}, {"id": "cheeseburger-one-bite-missing", "lot": 73, "title_en": "The Billionaire's Last Bite (Cheeseburger, One Bite Missing, Flying Metal Suit Not Included)", "title_zh": "億萬富翁的最後一口（起司漢堡，缺一口，飛行金屬戰甲不附贈）", "artist": "The Provenance & Relics Authority", "medium_en": "Half-eaten cheeseburger, notarized bite-mark authentication, museum glass case", "medium_zh": "吃了一半的起司漢堡、公證咬痕鑑定書、博物館玻璃展示罩", "quote_en": "Bitten by a man who once flew away from his own board meeting. The bite mark has been appraised separately.", "quote_zh": "出自一位曾直接從董事會議上飛走的男人之口，這口咬痕已獨立鑑定估價。", "est": 2200000, "price": 2800000, "tier": "blue-chip", "wing": "food", "img": "img/cheeseburger-one-bite-missing.jpg"}, {"id": "half-drunk-diet-cola-gold-straw", "lot": 74, "title_en": "Half-Finished (Diet Cola, Gold Straw, One Unnamed Former Head Of State)", "title_zh": "喝到一半（健怡可樂、金色吸管、某位不具名的前元首）", "artist": "The Provenance & Relics Authority", "medium_en": "Half-consumed diet cola, 24K gold-plated straw, sealed chain-of-custody documentation", "medium_zh": "喝了一半的健怡可樂、24K鍍金吸管、密封監管鏈證明文件", "quote_en": "History will remember the policy. This lot remembers the fizz.", "quote_zh": "歷史記得他的政策，這件拍品只記得氣泡還剩多少。", "est": 1500000, "price": 1900000, "tier": "blue-chip", "wing": "food", "img": "img/half-drunk-diet-cola-gold-straw.jpg"}, {"id": "stray-takeaway-latte-medieval-table", "lot": 75, "title_en": "The Cup That Shouldn't Have Been There (Takeaway Latte, Medieval Banquet Table, Continuity Error Included)", "title_zh": "不該出現在那裡的杯子（外帶拿鐵、中世紀宴會桌、穿幫瑕疵完整保留）", "artist": "The Provenance & Relics Authority", "medium_en": "Paper takeaway latte cup, weathered wooden banquet table fragment, one very famous production oversight", "medium_zh": "外帶紙拿鐵杯、風化木製宴會桌殘片、一次極其著名的拍攝疏忽", "quote_en": "The kingdom fell. The latte, somehow, survived every edit.", "quote_zh": "王國覆滅了，這杯拿鐵卻在每一次補救剪輯中都活了下來。", "est": 3600000, "price": 4200000, "tier": "priceless", "wing": "food", "img": "img/stray-takeaway-latte-medieval-table.jpg"}, {"id": "chewed-gum-pop-icon-2000s", "lot": 76, "title_en": "Chewed (Bubblegum, One 2000s Pop Icon, Previously Sold On The Internet For Less)", "title_zh": "嚼過的（泡泡糖、一位2000年代流行天后、曾經在網路上賣得更便宜）", "artist": "The Provenance & Relics Authority", "medium_en": "Single piece of chewed bubblegum, glass display dome, velvet pedestal, notarized celebrity DNA disclaimer", "medium_zh": "一顆嚼過的泡泡糖、玻璃展示圓罩、絲絨底座、公證的名人DNA免責聲明", "quote_en": "Previously listed on an online auction site for $14,000. We have added a plinth and multiplied accordingly.", "quote_zh": "先前曾在網路拍賣網站以1.4萬美元售出，我們只是加了個底座，價格就翻了好幾番。", "est": 620000, "price": 850000, "tier": "blue-chip", "wing": "food", "img": "img/chewed-gum-pop-icon-2000s.jpg"}, {"id": "eternal-dollar-fifty-hot-dog-combo", "lot": 77, "title_en": "The Only Thing That Never Goes Up (Hot Dog & Soda Combo, $1.50, Forever)", "title_zh": "全宇宙唯一不漲價的東西（熱狗加汽水套餐，1.50美元，永遠）", "artist": "The Provenance & Relics Authority", "medium_en": "Quarter-pound hot dog, 30oz fountain soda, warehouse food-court tray, three decades of the same sticker price", "medium_zh": "四分之一磅熱狗、30盎司大杯汽水、量販店美食街餐盤、三十年沒變過的價格貼紙", "quote_en": "Inflation has touched everything else on this earth. It has never touched this.", "quote_zh": "通貨膨脹碰過地球上的一切，唯獨沒碰過它。", "est": 720000, "price": 980000, "tier": "blue-chip", "wing": "food", "img": "img/eternal-dollar-fifty-hot-dog-combo.jpg"}, {"id": "lot-1-banana-peel", "lot": 78, "title_en": "The Peel (What Remains After Lot 1, Same Artist, Same Question)", "title_zh": "那片皮（Lot 1 之後的殘留物，同一位藝術家，同一個提問）", "artist": "Jort Vandelay", "medium_en": "Banana peel, velvet cushion, the unresolved question of what if up", "medium_zh": "香蕉皮、絲絨軟墊、尚未解答的「如果往上呢」", "quote_en": "If the banana asked 'what if up,' the peel asks the only fair follow-up: 'what if down.'", "quote_zh": "如果那根香蕉問的是「如果往上呢」，這片皮要問的，是唯一公平的下一句：「那如果往下呢？」", "est": 2900000, "price": 3400000, "tier": "priceless", "wing": "food", "img": "img/lot-1-banana-peel.jpg"}];
+const SPONSOR_BANNER = "img/sponsor_banner.png";
+
+const RANKS = [
+  { min:0,        en:"Window Shopper",     zh:"櫥窗觀光客" },
+  { min:1000000,  en:"New Money",          zh:"新錢" },
+  { min:5000000,  en:"Serious Collector",  zh:"認真藏家" },
+  { min:20000000, en:"Museum Board",       zh:"美術館董事" },
+  { min:50000000, en:"Cultural Force",     zh:"文化本體" }
+];
+function rankIndex(amount){
+  let idx = 0;
+  RANKS.forEach((r,i)=>{ if (amount >= r.min) idx = i; });
+  return idx;
+}
+function rankLabel(idx){ return RANKS[idx][lang]; }
+
+const I18N = {
+  en:{
+    hdr_tag:"Fine art for people who nod slowly.",
+    tab_shop:"🔨 Auction", tab_coll:"🏛️ My Museum",
+    hero_h:"Own everything. Pay nothing.",
+    hero_p:"Every hammer falls in your favor. Every invoice evaporates. Three wings, zero invoices.",
+    wing_all:"All", wing_art:"🖼️ Art Wing", wing_food:"🍽️ Food Hall", wing_tech:"📱 Tech Pavilion",
+    coll_h:"My Museum",
+    coll_sub:(n,t)=>`${n} / ${t} masterpieces acquired`,
+    cart_h:"Your Bids", cart_total:"Total (you will NOT pay):", cart_go:"Step to the Podium →",
+    cart_empty:"No bids placed. Beautifully empty.",
+    d_add:"🖐 Place Bid", ck_sub:"Please remain seated. The gavel waits for no one.",
+    res_h:"Acquisition failed successfully!", res_cap:"You just saved",
+    res_life:(s,o)=>`Lifetime savings: <b>$${s}</b> · Acquisitions failed: <b>${o}</b>`,
+    res_share:"Get My Certificate 🖼️", res_back:"Keep Not Bidding",
+    sh_dl:"Download Certificate", sh_close:"Close",
+    foot_1:"Enjoyed this completely fake auction house?",
+    foot_cta:"Make your own game → gamegen.diy",
+    foot_2:"Christeby's™ is a parody auction house. No real lots, no real payments, 100% real dopamine.<br>Built with GameGen — Today's meme. Today's game.",
+    added:"Paddle raised! (You will never actually pay)",
+    sponsor_line:"This auction is proudly powered by GameGen — Today's meme. Today's game.",
+    ck:[ "Raising your paddle…","This auction is brought to you by GameGen.",
+         "Rival bidders drop out, one by one…","The hammer falls. SOLD.",
+         "Contacting your bank…","Your bank is laughing.","The invoice evaporates.",
+         "Acquisition failed successfully ✓" ],
+    quotes:[ "Provenance now includes “never actually owned.”","Somewhere, a hedge fund is jealous.",
+      "This is what liquidity feels like.","The market has spoken. The market was joking.",
+      "You didn't buy art. You bought a story you'll tell at parties." ],
+    sh_line1:"I SAVED", sh_line2:(n)=>`by winning ${n} lot${n>1?"s":""} at`,
+    sh_cta:"Make your own game → gamegen.diy",
+    rank_h:"Collector Ranks", rank_close:"Close",
+    rankup_badge:"RANK UP!",
+    rankup_toast:(name)=>`🎉 Rank up! You are now ${name}`,
+    locked_label:"NOT YET ACQUIRED"
+  },
+  zh:{
+    hdr_tag:"給懂得緩緩點頭的人。",
+    tab_shop:"🔨 拍賣會", tab_coll:"🏛️ 我的美術館",
+    hero_h:"什麼都收藏，什麼都不付。",
+    hero_p:"每一槌都為你落下。每一張帳單都會蒸發。三大展館，一張帳單都沒有。",
+    wing_all:"全部", wing_art:"🖼️ 藝術館", wing_food:"🍽️ 食品館", wing_tech:"📱 3C館",
+    coll_h:"我的美術館",
+    coll_sub:(n,t)=>`已收購 ${n} / ${t} 件曠世傑作`,
+    cart_h:"你的競標清單", cart_total:"總計（你不會付錢）：", cart_go:"走上競標台 →",
+    cart_empty:"還沒舉牌。空得很美。",
+    d_add:"🖐 舉牌", ck_sub:"請坐好，拍賣槌不等人。",
+    res_h:"收購已成功失敗！", res_cap:"你剛剛省下了",
+    res_life:(s,o)=>`累計省下：<b>$${s}</b> · 成功失敗的收購：<b>${o}</b> 筆`,
+    res_share:"產生收購證書 🖼️", res_back:"繼續不出價",
+    sh_dl:"下載證書", sh_close:"關閉",
+    foot_1:"喜歡這間完全假的拍賣行嗎？",
+    foot_cta:"做一個你自己的遊戲 → gamegen.diy",
+    foot_2:"Christeby's™ 是惡搞拍賣行。沒有真標的、不會收錢，多巴胺 100% 真實。<br>Built with GameGen — Today's meme. Today's game.",
+    added:"已舉牌！（你永遠不會真的付錢）",
+    sponsor_line:"本場拍賣由 GameGen 冠名贊助——今天的梗，今天就變遊戲。",
+    ck:[ "舉牌競標中⋯","本場拍賣由 GameGen 贊助播出。",
+         "競價對手一個個退場⋯","拍賣槌落下。SOLD。",
+         "聯絡你的銀行⋯","銀行笑了。","帳單蒸發了。","收購已成功失敗 ✓" ],
+    quotes:[ "來歷紀錄多了一項：從未真正擁有過。","某個對沖基金正在忌妒你。",
+      "這就是流動性的感覺。","市場已經表態。市場在開玩笑。","你沒買到藝術品，你買到一個可以在派對上講的故事。" ],
+    sh_line1:"我省下了", sh_line2:(n)=>`靠著標下 ${n} 件拍品，在`,
+    sh_cta:"做一個你自己的遊戲 → gamegen.diy",
+    rank_h:"藏家等級表", rank_close:"關閉",
+    rankup_badge:"升級了！",
+    rankup_toast:(name)=>`🎉 升級了！你現在是${name}`,
+    locked_label:"尚未收購"
+  }
+};
+
+// ── state ──────────────────────────────────────────────
+const LS = k => "christebys_" + k;
+let lang  = localStorage.getItem(LS("lang")) || "en";
+let wing  = localStorage.getItem(LS("wing")) || "";   // "" = 全部, art/food/tech = 單一館
+let saved = parseFloat(localStorage.getItem(LS("saved")) || "0");
+let orders= parseInt(localStorage.getItem(LS("orders")) || "0");
+let owned = new Set(JSON.parse(localStorage.getItem(LS("owned")) || "[]"));
+let cart  = {};   // id -> qty
+let lastOrder = null;
+const $ = id => document.getElementById(id);
+const T = () => I18N[lang];
+function fmt(n){
+  return "$" + Math.round(n).toLocaleString("en-US");
+}
+const P = id => PRODUCTS.find(p => p.id === id);
+
+function animateNumber(el, from, to, duration){
+  el.textContent = fmt(from);
+  const t0 = performance.now();
+  function step(now){
+    const p = Math.min(1, (now - t0) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * eased);
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = fmt(to);
+  }
+  requestAnimationFrame(step);
+}
+
+function persist(){
+  localStorage.setItem(LS("lang"), lang);
+  localStorage.setItem(LS("saved"), String(saved));
+  localStorage.setItem(LS("orders"), String(orders));
+  localStorage.setItem(LS("owned"), JSON.stringify([...owned]));
+}
+
+// ── audio (synthesized, zero external resources) ────────
+let muted = localStorage.getItem(LS("muted")) === "1";
+let actx = null;
+function ensureAudio(){
+  if (muted) return null;
+  if (!actx){
+    try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e){ return null; }
+  }
+  if (actx.state === "suspended") actx.resume();
+  return actx;
+}
+function unlockAudio(){ if (!muted) ensureAudio(); }
+document.addEventListener("pointerdown", unlockAudio, { once:true });
+document.addEventListener("keydown", unlockAudio, { once:true });
+
+function playTone(ctx, freq, start, dur, type, gainPeak, freqEnd){
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = type || "sine";
+  const t = ctx.currentTime + start;
+  osc.frequency.setValueAtTime(freq, t);
+  if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(gainPeak || 0.2, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t); osc.stop(t + dur + 0.03);
+}
+function playNoiseBurst(ctx, start, dur, gainPeak){
+  const size = Math.floor(ctx.sampleRate * dur);
+  const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i=0;i<size;i++) data[i] = (Math.random()*2-1) * (1 - i/size);
+  const src = ctx.createBufferSource(); src.buffer = buffer;
+  const gain = ctx.createGain();
+  const t = ctx.currentTime + start;
+  gain.gain.setValueAtTime(gainPeak || 0.3, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  src.connect(gain); gain.connect(ctx.destination);
+  src.start(t);
+}
+function sfxBid(){
+  if (muted) return; const ctx = ensureAudio(); if (!ctx) return;
+  playTone(ctx, 520, 0,    0.09, "triangle", 0.18);
+  playTone(ctx, 1320, 0.05, 0.14, "sine",     0.16);
+}
+function sfxTick(){
+  if (muted) return; const ctx = ensureAudio(); if (!ctx) return;
+  playTone(ctx, 900, 0, 0.045, "square", 0.05);
+}
+function sfxHammer(){
+  if (muted) return; const ctx = ensureAudio(); if (!ctx) return;
+  playNoiseBurst(ctx, 0, 0.16, 0.28);
+  playTone(ctx, 95, 0, 0.28, "sine", 0.5, 50);
+}
+function sfxLaugh(){
+  if (muted) return; const ctx = ensureAudio(); if (!ctx) return;
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(720, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(210, ctx.currentTime + 0.5);
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.55);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + 0.6);
+}
+function sfxFanfare(){
+  if (muted) return; const ctx = ensureAudio(); if (!ctx) return;
+  [523.25,659.25,784.0,1046.5].forEach((f,i)=> playTone(ctx, f, i*0.12, 0.35, "triangle", 0.22));
+  playTone(ctx, 2000, 0.55, 0.5, "sine", 0.12);
+  playTone(ctx, 2600, 0.6,  0.5, "sine", 0.1);
+}
+function sfxRankUp(){
+  if (muted) return; const ctx = ensureAudio(); if (!ctx) return;
+  [784,988,1175,1568,2093].forEach((f,i)=> playTone(ctx, f, 1.5 + i*0.09, 0.22, "sine", 0.15));
+}
+const BUTLER_QUIPS = {
+  en: [
+    "Exquisite taste. Simply exquisite.",
+    "The board will hear about this.",
+    "Your accountant has fainted. Magnificent.",
+    "A triumph. The invoice has been... misplaced.",
+    "The other bidders weep quietly in the parking garage.",
+    "The museum curator called. She sounded jealous."
+  ],
+  zh: [
+    "眼光卓越，無懈可擊。",
+    "董事會很快就會聽說這件事。",
+    "您的會計師已經昏倒了，太精彩了。",
+    "大獲全勝。帳單已經⋯不慎遺失。",
+    "其他買家正在停車場默默流淚。",
+    "美術館館長剛剛來電，語氣充滿忌妒。"
+  ]
+};
+let cachedVoices = [];
+function refreshVoices(){ if ("speechSynthesis" in window) cachedVoices = speechSynthesis.getVoices(); }
+if ("speechSynthesis" in window){
+  refreshVoices();
+  speechSynthesis.onvoiceschanged = refreshVoices;
+}
+function speakButler(){
+  if (muted || !("speechSynthesis" in window)) return;
+  // 語錄與 voice 都在「講話當下」依目前 lang 動態取，不在初始化時鎖死
+  const lines = BUTLER_QUIPS[lang] || BUTLER_QUIPS.en;
+  const text = lines[Math.floor(Math.random()*lines.length)];
+  const u = new SpeechSynthesisUtterance(text);
+  // getVoices() 可能非同步載入；優先用 voiceschanged 快取到的清單，退而求其次即時查一次
+  const voices = cachedVoices.length ? cachedVoices : speechSynthesis.getVoices();
+  if (lang === "zh"){
+    u.lang = "zh-TW";
+    const v = voices.find(v=>/zh-TW/i.test(v.lang)) || voices.find(v=>/^zh/i.test(v.lang));
+    if (v) u.voice = v;
+  } else {
+    u.lang = "en-GB"; u.rate = 0.9; u.pitch = 0.7;
+    const v = voices.find(v=>/en-GB/i.test(v.lang)) || voices.find(v=>/^en/i.test(v.lang));
+    if (v) u.voice = v;
+  }
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+document.addEventListener("visibilitychange", ()=>{
+  if (document.hidden && "speechSynthesis" in window) speechSynthesis.cancel();
+});
+window.addEventListener("pagehide", ()=>{
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+});
+function applyMuteUI(){ $("muteBtn").textContent = muted ? "🔇" : "🔊"; }
+$("muteBtn").onclick = ()=>{
+  muted = !muted;
+  localStorage.setItem(LS("muted"), muted ? "1" : "0");
+  applyMuteUI();
+  if (muted && "speechSynthesis" in window) speechSynthesis.cancel();
+  else unlockAudio();
+};
+
+// ── i18n render ────────────────────────────────────────
+function applyI18n(){
+  document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const v = T()[el.dataset.i];
+    if (typeof v === "string") el.innerHTML = v;
+  });
+  $("langBtn").textContent = lang === "en" ? "中" : "EN";
+}
+
+// ── shop grid (Auction) ─────────────────────────────────
+function updateWingChips(){
+  document.querySelectorAll("#wingChips .wchip").forEach(b=>{
+    b.classList.toggle("on", b.dataset.wing === wing);
+  });
+}
+function productCardHtml(p){
+  return `
+    <div class="card">
+      <div class="badges">
+        <span class="lotbadge">LOT ${p.lot}</span>
+        <span class="tierbadge t-${p.tier}">${p.tier}</span>
+      </div>
+      ${owned.has(p.id) ? '<span class="owned-tick">✓</span>' : ""}
+      <img src="${p.img}" alt="${p["title_"+lang] || p.title_en}" data-open="${p.id}" loading="lazy" decoding="async">
+      <div class="body">
+        <h3 data-open="${p.id}">${p["title_"+lang] || p.title_en}</h3>
+        <div class="tag">${p.artist} · ${p["medium_"+lang] || p.medium_en}</div>
+        <div class="price-row"><span class="was">Est. ${fmt(p.est)}</span><span class="now">${fmt(p.price)}</span></div>
+        <button class="add" data-add="${p.id}">${T().d_add}</button>
+      </div>
+    </div>`;
+}
+function sponsorCardHtml(){
+  return `
+    <a class="card sponsor-card" href="https://gamegen.diy" target="_blank" rel="noopener">
+      <span class="sponsor-pill">SPONSOR</span>
+      <img src="${SPONSOR_BANNER}" alt="GameGen">
+      <div class="sponsor-line">${T().sponsor_line}</div>
+    </a>`;
+}
+function renderShop(){
+  updateWingChips();
+  const list = wing ? PRODUCTS.filter(p=>p.wing===wing) : PRODUCTS;
+  const out = [];
+  list.forEach((p,i)=>{
+    out.push(productCardHtml(p));
+    if ((i+1) % 12 === 0) out.push(sponsorCardHtml());
+  });
+  $("grid").innerHTML = out.join("");
+}
+
+// ── My Museum ────────────────────────────────────────────
+const WINGS = ["art","food","tech"];
+function collSlot(p){
+  const has = owned.has(p.id);
+  return `<div class="slot ${has?"":"locked"}" data-open="${has?p.id:""}">
+    <span class="slot-lot">LOT ${p.lot}</span>
+    ${has?"":'<div class="q">🔒</div>'}
+    <img src="${p.img}" alt="" loading="lazy" decoding="async">
+    <div class="nm">${has ? (p["title_"+lang]||p.title_en) : T().locked_label}</div>
+  </div>`;
+}
+function renderColl(){
+  const total = PRODUCTS.length, n = owned.size;
+  $("collSub").textContent = T().coll_sub(n,total);
+  $("collProg").style.width = (n/total*100) + "%";
+  $("collGrid").innerHTML = WINGS.map(w=>{
+    const items = PRODUCTS.filter(p=>p.wing===w).slice().sort((a,b)=>a.lot-b.lot);
+    if (!items.length) return "";
+    const have = items.filter(p=>owned.has(p.id)).length;
+    return `<div class="coll-sec">
+      <div class="coll-sec-head"><span>${T()["wing_"+w]}</span><span class="cnt">${have}/${items.length}</span></div>
+      <div class="coll-grid">${items.map(collSlot).join("")}</div>
+    </div>`;
+  }).join("");
+}
+
+// ── header counters ────────────────────────────────────
+function renderHdr(){
+  $("hdrSaved").textContent = fmt(saved);
+  $("hdrRank").textContent = rankLabel(rankIndex(saved));
+  const n = Object.values(cart).reduce((a,b)=>a+b,0);
+  $("cartBadge").style.display = n ? "flex" : "none";
+  $("cartBadge").textContent = n;
+}
+
+// ── cart / bids ──────────────────────────────────────────
+function cartTotal(){
+  return Object.entries(cart).reduce((s,[id,q])=>s+P(id).price*q,0);
+}
+function renderCart(){
+  const e = Object.entries(cart);
+  $("cartItems").innerHTML = e.length ? e.map(([id,q])=>{
+    const p = P(id);
+    return `<div class="ci">
+      <img src="${p.img}" alt="" loading="lazy" decoding="async"><div class="n">${p["title_"+lang]||p.title_en}</div>
+      <div class="qty">
+        <button data-dec="${id}">−</button><span>${q}</span><button data-inc="${id}">＋</button>
+      </div><div class="p">${fmt(p.price*q)}</div>
+    </div>`;}).join("")
+    : `<div class="empty-cart">${T().cart_empty}</div>`;
+  $("cartTotal").textContent = fmt(cartTotal());
+  $("checkoutBtn").disabled = !e.length;
+  $("checkoutBtn").style.opacity = e.length ? 1 : .4;
+}
+function openCart(o){ $("cartMask").classList.toggle("open",o); $("cartSheet").classList.toggle("open",o); }
+
+function addToCart(id, btn){
+  cart[id] = (cart[id]||0)+1;
+  renderHdr();
+  if (btn){ btn.classList.remove("zap"); void btn.offsetWidth; btn.classList.add("zap"); }
+  toast(T().added);
+  sfxBid();
+}
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 1600);
+}
+
+// ── detail ─────────────────────────────────────────────
+let detailId = null;
+function openDetail(id){
+  const p = P(id); if(!p) return;
+  detailId = id;
+  $("dImg").src = p.img;
+  $("dName").textContent = p["title_"+lang]||p.title_en;
+  $("dTag").textContent  = p.artist + " · " + (p["medium_"+lang]||p.medium_en);
+  $("dReview").textContent = p["quote_"+lang]||p.quote_en;
+  $("dWas").textContent = "Est. " + fmt(p.est); $("dNow").textContent = fmt(p.price);
+  $("detail").classList.add("open");
+}
+
+// ── rank table modal ─────────────────────────────────────
+function renderRankModal(){
+  const cur = rankIndex(saved);
+  $("rankRows").innerHTML = RANKS.map((r,i)=>`
+    <div class="rank-row ${i===cur?"cur":""}">
+      <span class="rn">${r[lang]}${i===cur?" 👑":""}</span>
+      <span class="rt">${fmt(r.min)}+</span>
+    </div>`).join("");
+}
+function openRankModal(o){ $("rankModal").classList.toggle("open", o); if(o) renderRankModal(); }
+
+// ── checkout flow ──────────────────────────────────────
+function startCheckout(){
+  openCart(false);
+  const items = {...cart}, amount = cartTotal();
+  if (!amount) return;
+  $("checkout").classList.add("open");
+  const msgs = T().ck;
+  let i = 0;
+  function ckSound(idx){
+    if (idx === 3) sfxHammer();
+    else if (idx === 5) sfxLaugh();
+    else sfxTick();
+  }
+  $("ckMsg").textContent = msgs[0];
+  ckSound(0);
+  const tick = setInterval(()=>{
+    i++;
+    if (i < msgs.length){ $("ckMsg").textContent = msgs[i]; ckSound(i); return; }
+    clearInterval(tick);
+    finishOrder(items, amount);
+  }, 850);
+}
+function finishOrder(items, amount){
+  const prevSaved = saved;
+  const prevRank = rankIndex(saved);
+  saved += amount; orders += 1;
+  const newRank = rankIndex(saved);
+  const rankedUp = newRank > prevRank;
+  Object.keys(items).forEach(id=>owned.add(id));
+  cart = {}; persist();
+  lastOrder = { items, amount, no:"CB-"+String(1000+Math.floor(Math.random()*9000)) };
+  $("checkout").classList.remove("open");
+  $("resOrder").textContent = "Acquisition #" + lastOrder.no;
+  $("resSaved").textContent = fmt(0);
+  $("resRank").textContent = "🎩 " + rankLabel(newRank);
+  $("resRankUp").style.display = rankedUp ? "inline-block" : "none";
+  $("resLife").innerHTML = T().res_life(fmt(saved).replace("$",""), orders);
+  const qs = T().quotes;
+  $("resQuote").textContent = "“" + qs[Math.floor(Math.random()*qs.length)] + "”";
+  $("result").classList.add("open");
+  confetti();
+  renderHdr(); renderShop(); renderColl();
+  animateNumber($("resSaved"), 0, amount, 1200);
+  animateNumber($("hdrSaved"), prevSaved, saved, 500);
+  sfxFanfare();
+  if (rankedUp){ sfxRankUp(); toast(T().rankup_toast(rankLabel(newRank))); }
+  setTimeout(speakButler, 800);
+}
+function confetti(){
+  const box = $("result"), glyphs = ["💰","🔨","💎","🖼️","👑","💸"];
+  for(let i=0;i<28;i++){
+    const s = document.createElement("span");
+    s.className = "confetti";
+    s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    s.style.left = Math.random()*100 + "%";
+    s.style.animationDuration = (1.6+Math.random()*1.6)+"s";
+    s.style.animationDelay = Math.random()*.6+"s";
+    box.appendChild(s);
+    setTimeout(()=>s.remove(), 4000);
+  }
+}
+
+// ── share card (certificate) ────────────────────────────
+function drawShareCard(){
+  const c = $("shareCanvas"), x = c.getContext("2d");
+  const W = 1080, H = 1080;
+  x.fillStyle = "#F7F8FB"; x.fillRect(0,0,W,H);
+  // gold frame
+  x.strokeStyle = "#FFB800"; x.lineWidth = 10;
+  x.strokeRect(30,30,W-60,H-60);
+  x.lineWidth = 2; x.strokeRect(50,50,W-100,H-100);
+  // certificate title
+  x.fillStyle = "#0B0F2C"; x.font = "800 46px Georgia,'Times New Roman',serif";
+  x.textAlign = "center";
+  x.fillText("CERTIFICATE OF FAKE ACQUISITION", W/2, 145);
+  x.fillStyle = "#6B7390"; x.font = "600 30px Georgia,'Times New Roman',serif";
+  x.fillText("Christeby's™", W/2, 195);
+  // big number
+  x.fillStyle = "#6B7390"; x.font = "700 36px -apple-system,'Segoe UI',sans-serif";
+  x.fillText(T().sh_line1, W/2, 290);
+  const bigText = fmt(lastOrder ? lastOrder.amount : saved);
+  let bigSize = 110;
+  x.font = `800 ${bigSize}px -apple-system,'Segoe UI',sans-serif`;
+  while (x.measureText(bigText).width > 940 && bigSize > 60){
+    bigSize -= 6;
+    x.font = `800 ${bigSize}px -apple-system,'Segoe UI',sans-serif`;
+  }
+  x.fillStyle = "#FF2D7A";
+  x.fillText(bigText, W/2, 410);
+  const n = lastOrder ? Object.values(lastOrder.items).reduce((a,b)=>a+b,0) : owned.size;
+  x.fillStyle = "#0B0F2C"; x.font = "600 34px -apple-system,'Segoe UI',sans-serif";
+  x.fillText(T().sh_line2(n) + " Christeby's™", W/2, 460);
+  // collector rank
+  x.fillStyle = "#FFB800"; x.font = "800 32px -apple-system,'Segoe UI',sans-serif";
+  x.fillText("🎩 " + rankLabel(rankIndex(saved)), W/2, 505);
+  // product thumbnails (up to 3)
+  const ids = lastOrder ? Object.keys(lastOrder.items).slice(0,3) : [...owned].slice(0,3);
+  const size = 130, gap = 30, total = ids.length*size + (ids.length-1)*gap;
+  ids.forEach((id,i)=>{
+    const img = document.querySelector(`img[src="${P(id).img}"]`) || Object.assign(new Image(),{src:P(id).img});
+    const dx = (W-total)/2 + i*(size+gap), dy = 545;
+    x.save();
+    x.beginPath(); x.roundRect(dx,dy,size,size,16); x.clip();
+    try{ x.drawImage(img,dx,dy,size,size); }catch(e){ x.fillStyle="#E6E9F2"; x.fillRect(dx,dy,size,size); }
+    x.restore();
+    x.strokeStyle = "#FFB800"; x.lineWidth = 3;
+    x.beginPath(); x.roundRect(dx,dy,size,size,16); x.stroke();
+  });
+  // lifetime line
+  x.fillStyle = "#1764FF"; x.font = "700 32px -apple-system,'Segoe UI',sans-serif";
+  x.fillText((lang==="zh"?"累計省下 ":"Lifetime savings: ") + fmt(saved), W/2, 725);
+  // sponsor banner (proportional, centered, ~52% canvas width, sits above the CTA bar)
+  const bw = 560, bh = Math.round(bw * 360 / 1080), bx = (W-bw)/2, by = 753;
+  const sponsorImg = document.querySelector('.sponsor-card img') ||
+    Object.assign(new Image(), { src: SPONSOR_BANNER });
+  try{ x.drawImage(sponsorImg, bx, by, bw, bh); }
+  catch(e){ x.fillStyle = "#FFFFFF"; x.fillRect(bx, by, bw, bh); }
+  // CTA bar
+  x.fillStyle = "#0B0F2C"; x.beginPath(); x.roundRect(120, 950, W-240, 86, 43); x.fill();
+  x.fillStyle = "#FFFFFF"; x.font = "700 32px -apple-system,'Segoe UI',sans-serif";
+  x.fillText(T().sh_cta, W/2, 1005);
+}
+function downloadCard(){
+  $("shareCanvas").toBlob(b=>{
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = "christebys_certificate.png";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+  });
+}
+
+// ── events ─────────────────────────────────────────────
+document.addEventListener("click", e=>{
+  const wingBtn = e.target.closest("[data-wing]");
+  if (wingBtn){
+    wing = wingBtn.dataset.wing;
+    localStorage.setItem(LS("wing"), wing);
+    renderShop();
+    return;
+  }
+  const add = e.target.closest("[data-add]");
+  if (add){ addToCart(add.dataset.add, add); return; }
+  const op = e.target.closest("[data-open]");
+  if (op && op.dataset.open){ openDetail(op.dataset.open); return; }
+  const inc = e.target.closest("[data-inc]");
+  if (inc){ cart[inc.dataset.inc]++; renderCart(); renderHdr(); return; }
+  const dec = e.target.closest("[data-dec]");
+  if (dec){ const id = dec.dataset.dec;
+    if(--cart[id] <= 0) delete cart[id];
+    renderCart(); renderHdr(); return; }
+});
+$("cartBtn").onclick = ()=>{ renderCart(); openCart(true); };
+$("cartX").onclick = $("cartMask").onclick = ()=>openCart(false);
+$("checkoutBtn").onclick = startCheckout;
+$("detailMask").onclick = ()=>$("detail").classList.remove("open");
+$("dAdd").onclick = ()=>{ if(detailId) addToCart(detailId, $("dAdd")); $("detail").classList.remove("open"); };
+$("hdrRankBtn").onclick = ()=>openRankModal(true);
+$("rankMask").onclick = $("rankClose").onclick = ()=>openRankModal(false);
+$("resBack").onclick = ()=>{
+  $("result").classList.remove("open");
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+};
+$("shareBtn").onclick = ()=>{ drawShareCard(); $("share").classList.add("open"); };
+$("shareX").onclick = ()=>$("share").classList.remove("open");
+$("dlBtn").onclick = downloadCard;
+$("langBtn").onclick = ()=>{ lang = lang==="en" ? "zh" : "en"; persist(); renderAll(); };
+$("tabShop").onclick = ()=>switchTab("shop");
+$("tabColl").onclick = ()=>switchTab("coll");
+function switchTab(t){
+  $("tabShop").classList.toggle("on", t==="shop");
+  $("tabColl").classList.toggle("on", t==="coll");
+  $("viewShop").style.display = t==="shop" ? "" : "none";
+  $("viewColl").style.display = t==="coll" ? "" : "none";
+  if (t==="coll") renderColl();
+}
+
+function renderAll(){ applyI18n(); renderShop(); renderColl(); renderHdr(); applyMuteUI(); }
+renderAll();
+</script>
+</body>
+</html>
