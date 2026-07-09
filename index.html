@@ -107,6 +107,26 @@ header{position:sticky;top:0;z-index:40;background:rgba(247,248,251,.92);
 .add:active{transform:scale(.94)}
 .add.zap{animation:zap .35s}
 @keyframes zap{30%{transform:scale(1.08);background:var(--pink)}}
+
+/* bid war */
+.card.bidding,.dcard.bidding{border-color:var(--gold);
+  box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(255,184,0,.55);animation:bidglow .9s ease-in-out infinite alternate}
+@keyframes bidglow{from{box-shadow:0 0 0 2px var(--gold),0 0 8px rgba(255,184,0,.35)}
+  to{box-shadow:0 0 0 2px var(--gold),0 0 20px rgba(255,184,0,.7)}}
+.card .bidbadge{display:none;position:absolute;top:8px;right:8px;z-index:3;background:var(--pink);
+  color:#fff;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.3px;
+  animation:bidpulse .7s ease-in-out infinite alternate}
+.card.bidding .bidbadge{display:block}
+@keyframes bidpulse{from{opacity:.75}to{opacity:1;transform:scale(1.06)}}
+.bid-status{display:none;font-size:11px;font-weight:700;color:var(--pink);margin-top:4px;line-height:1.3}
+.bid-status.show{display:block}
+.bid-status.going{font-size:13px;color:var(--navy);background:rgba(255,184,0,.2);
+  border-radius:8px;padding:4px 6px;text-align:center;font-weight:800}
+.sold-stamp{position:absolute;top:34%;left:50%;z-index:6;color:#C8102E;border:4px solid #C8102E;
+  font-family:var(--serif);font-weight:800;font-size:24px;letter-spacing:3px;padding:5px 16px;
+  border-radius:6px;background:rgba(255,255,255,.78);pointer-events:none;
+  transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0;animation:stamp .38s cubic-bezier(.2,1.4,.5,1) forwards}
+@keyframes stamp{to{transform:translate(-50%,-50%) rotate(-14deg) scale(1);opacity:1}}
 .badges{position:absolute;top:8px;left:8px;display:flex;gap:4px;z-index:2}
 .lotbadge{background:var(--navy);color:#fff;font-size:9.5px;font-weight:800;
   padding:3px 7px;border-radius:999px;letter-spacing:.3px}
@@ -334,6 +354,7 @@ footer .f2{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.5;f
       <div class="tag" id="dTag"></div>
       <div class="catalogue">“<span id="dReview"></span>”<span class="byline">— Christeby's Catalogue</span></div>
       <div class="dprice"><span class="was" id="dWas"></span><span class="now" id="dNow"></span></div>
+      <div class="bid-status" id="dBidStatus"></div>
       <button class="big-btn blue" id="dAdd" data-i="d_add"></button>
     </div>
   </div>
@@ -441,7 +462,23 @@ const I18N = {
     rank_h:"Collector Ranks", rank_close:"Close",
     rankup_badge:"RANK UP!",
     rankup_toast:(name)=>`🎉 Rank up! You are now ${name}`,
-    locked_label:"NOT YET ACQUIRED"
+    locked_label:"NOT YET ACQUIRED",
+    bid_live:"🔥 BIDDING",
+    bid_you:(pr)=>`Your bid: ${pr}`,
+    bid_rival:(n,pr)=>`${n} bids ${pr}!`,
+    bid_rival_exit:(n)=>`${n} bows out with a sigh.`,
+    bid_going1:"Going once…",
+    bid_going2:"Going twice…",
+    bid_sold:"SOLD!",
+    bid_won:(pr)=>`🔨 SOLD at ${pr}! Added to your bids.`,
+    bid_lost:(n)=>`Sold to ${n}.`,
+    bid_busy:"One auction at a time, please.",
+    bid_taunts:[
+      "Sold to the other party. Do try raising your paddle faster next time.",
+      "A masterpiece slips away. The other bidder sends their regards.",
+      "Hesitation, sir, is the most expensive thing in this room."
+    ],
+    rival_names:["Anonymous Phone Bidder","A Gentleman in the Back Row","A Lady in the Front Row"]
   },
   zh:{
     hdr_tag:"給懂得緩緩點頭的人。",
@@ -473,7 +510,23 @@ const I18N = {
     rank_h:"藏家等級表", rank_close:"關閉",
     rankup_badge:"升級了！",
     rankup_toast:(name)=>`🎉 升級了！你現在是${name}`,
-    locked_label:"尚未收購"
+    locked_label:"尚未收購",
+    bid_live:"🔥 競標中",
+    bid_you:(pr)=>`你的出價：${pr}`,
+    bid_rival:(n,pr)=>`${n} 出價 ${pr}！`,
+    bid_rival_exit:(n)=>`${n} 嘆了口氣，退場。`,
+    bid_going1:"Going once⋯（一槌）",
+    bid_going2:"Going twice⋯（兩槌）",
+    bid_sold:"SOLD! 成交！",
+    bid_won:(pr)=>`🔨 以 ${pr} 落槌！已加入競標清單。`,
+    bid_lost:(n)=>`判給了${n}。`,
+    bid_busy:"一次只能標一場，請專注。",
+    bid_taunts:[
+      "被別人標走了。下次舉牌請再快一點。",
+      "一件傑作飛了。對方買家向您致意。",
+      "先生，猶豫是這個房間裡最昂貴的東西。"
+    ],
+    rival_names:["神秘電話買家","後排紳士","前排的女士"]
   }
 };
 
@@ -485,6 +538,8 @@ let saved = parseFloat(localStorage.getItem(LS("saved")) || "0");
 let orders= parseInt(localStorage.getItem(LS("orders")) || "0");
 let owned = new Set(JSON.parse(localStorage.getItem(LS("owned")) || "[]"));
 let cart  = {};   // id -> qty
+let hammerPrices = JSON.parse(localStorage.getItem(LS("hammer")) || "{}"); // id -> 落槌價
+let bidState = null; // 當前競標戰局（一次只能一場）
 let lastOrder = null;
 const $ = id => document.getElementById(id);
 const T = () => I18N[lang];
@@ -492,6 +547,8 @@ function fmt(n){
   return "$" + Math.round(n).toLocaleString("en-US");
 }
 const P = id => PRODUCTS.find(p => p.id === id);
+// 有落槌價用落槌價，沒標過照原價（帳務一致性的唯一取價口）
+const effPrice = p => hammerPrices[p.id] != null ? hammerPrices[p.id] : p.price;
 
 function animateNumber(el, from, to, duration){
   el.textContent = fmt(from);
@@ -511,6 +568,7 @@ function persist(){
   localStorage.setItem(LS("saved"), String(saved));
   localStorage.setItem(LS("orders"), String(orders));
   localStorage.setItem(LS("owned"), JSON.stringify([...owned]));
+  localStorage.setItem(LS("hammer"), JSON.stringify(hammerPrices));
 }
 
 // ── audio (synthesized, zero external resources) ────────
@@ -554,10 +612,11 @@ function playNoiseBurst(ctx, start, dur, gainPeak){
   src.connect(gain); gain.connect(ctx.destination);
   src.start(t);
 }
-function sfxBid(){
+function sfxBid(round){
   if (muted) return; const ctx = ensureAudio(); if (!ctx) return;
-  playTone(ctx, 520, 0,    0.09, "triangle", 0.18);
-  playTone(ctx, 1320, 0.05, 0.14, "sine",     0.16);
+  const m = Math.min(2, Math.pow(1.08, round || 0));   // 競標回合越後面音調越高
+  playTone(ctx, 520 * m, 0,    0.09, "triangle", 0.18);
+  playTone(ctx, 1320 * m, 0.05, 0.14, "sine",     0.16);
 }
 function sfxTick(){
   if (muted) return; const ctx = ensureAudio(); if (!ctx) return;
@@ -609,16 +668,62 @@ const BUTLER_QUIPS = {
   ]
 };
 let cachedVoices = [];
-function refreshVoices(){ if ("speechSynthesis" in window) cachedVoices = speechSynthesis.getVoices(); }
+// ── 競標語音聲音池 ─────────────────────────────────────
+// 角色分聲：拍賣官固定 1 個男聲（en-GB 優先），3 個對手各綁不同聲音（rival 2 = 女聲）。
+// 挑不到獨立男/女聲時，用同一聲音配 pitch 模擬：男=低 pitch、女=高 pitch。
+let voiceRoles = null;      // {auctioneer, rivals:[3], butler} 每項 = {voice, pitch, rate}
+let pendingSpeech = null;   // voices 未載入時掛起的「最新一批」待唸內容
+let pendingTimer = null;
+const FEMALE_VOICE_RE = /female|woman|samantha|victoria|karen|moira|tessa|fiona|kate\b|serena|susan|allison|ava\b|zira|hazel|martha|stephanie|catherine|anna\b|emily|nicky|shelley|sandy|kathy|flo\b|sonia|joelle|matilda/i;
+const MALE_VOICE_RE   = /\bmale\b|man\b|daniel|oliver|alex\b|fred\b|\btom\b|arthur|david|mark\b|george|james|aaron|gordon|ralph|reed\b|rocko|eddy\b|rishi|\blee\b|jamie|guy\b|ryan\b|christopher/i;
+function classifyVoice(v){
+  const n = v.name || "";
+  if (FEMALE_VOICE_RE.test(n)) return "f";   // 先驗女（"female" 內含 "male"）
+  if (MALE_VOICE_RE.test(n)) return "m";
+  return "?";
+}
+function enVoiceScore(v){ return /en[-_]GB/i.test(v.lang) ? 0 : (/en[-_]US/i.test(v.lang) ? 1 : 2); }
+function buildVoiceRoles(){
+  const en = cachedVoices.filter(v=>/^en/i.test(v.lang)).sort((a,b)=>enVoiceScore(a)-enVoiceScore(b));
+  if (!en.length){ voiceRoles = null; return; }
+  const used = new Set();
+  const key = v => v.voiceURI || v.name;
+  const grab = pred => { const v = en.find(v=>!used.has(key(v)) && pred(v)); if (v) used.add(key(v)); return v; };
+  const aucV = grab(v=>classifyVoice(v)==="m") || grab(()=>true);   // 拍賣官：男聲優先（清單已 en-GB 排前）
+  const r0 = grab(v=>classifyVoice(v)==="m");
+  const r1 = grab(v=>classifyVoice(v)==="m") || grab(v=>classifyVoice(v)==="?");
+  const r2 = grab(v=>classifyVoice(v)==="f");
+  voiceRoles = {
+    auctioneer: { voice: aucV, pitch: classifyVoice(aucV)==="f" ? 0.8 : 1.1, rate: 1.05 },
+    rivals: [
+      r0 ? { voice: r0, pitch: 1.0,  rate: 1.0  } : { voice: aucV, pitch: 0.8,  rate: 1.0  },  // 電話買家（男）
+      r1 ? { voice: r1, pitch: 0.95, rate: 0.95 } : { voice: aucV, pitch: 0.65, rate: 0.95 },  // 後排紳士（男）
+      r2 ? { voice: r2, pitch: 1.05, rate: 1.0  } : { voice: aucV, pitch: 1.45, rate: 1.05 }   // 前排女士（女；無女聲則高 pitch 模擬）
+    ],
+    butler: { voice: en.find(v=>/en[-_]GB/i.test(v.lang)) || en[0], pitch: 0.7, rate: 0.9 }
+  };
+}
+function refreshVoices(){
+  if (!("speechSynthesis" in window)) return;
+  cachedVoices = speechSynthesis.getVoices();
+  buildVoiceRoles();
+  // voices 剛載入：把掛起的那句補唸掉（策略＝延後補唸，1.2 秒逾時則直接帶 en-GB 發聲）
+  if (cachedVoices.length && pendingSpeech){
+    const go = pendingSpeech; pendingSpeech = null;
+    clearTimeout(pendingTimer); pendingTimer = null;
+    go();
+  }
+}
 if ("speechSynthesis" in window){
   refreshVoices();
   speechSynthesis.onvoiceschanged = refreshVoices;
 }
-function speakButler(){
+function speakButler(customText){
   if (muted || !("speechSynthesis" in window)) return;
   // 語錄與 voice 都在「講話當下」依目前 lang 動態取，不在初始化時鎖死
   const lines = BUTLER_QUIPS[lang] || BUTLER_QUIPS.en;
-  const text = lines[Math.floor(Math.random()*lines.length)];
+  const text = (typeof customText === "string" && customText) ||
+    lines[Math.floor(Math.random()*lines.length)];
   const u = new SpeechSynthesisUtterance(text);
   // getVoices() 可能非同步載入；優先用 voiceschanged 快取到的清單，退而求其次即時查一次
   const voices = cachedVoices.length ? cachedVoices : speechSynthesis.getVoices();
@@ -633,6 +738,76 @@ function speakButler(){
   }
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
+}
+// 拍賣官台詞（競標戰內所有語音一律英文；畫面文字走 I18N 雙語）
+// rival 台詞依對手身分分組：0=電話買家、1=後排紳士、2=前排女士
+const AUCTIONEER_LINES = {
+  player: ["Do I hear {price}?", "{price}, thank you!", "New bid, {price}!"],
+  rival: [
+    ["{price} on the telephone!", "{price} from the phone bidder!"],
+    ["{price} at the back of the room!", "{price} from the gentleman at the back!"],
+    ["{price} from the lady in the front row!", "{price} in the front row!"]
+  ],
+  going1: "Going once…",
+  going2: "Going twice…",
+  sold:   "Sold!",
+  soldRival: "Sold — to the other party. Hard luck."
+};
+// 出價金額唸成英文（"1.25 million" / "980 thousand"），給對手喊價用
+function spokenPrice(n){
+  if (n >= 1e6){ const m = n/1e6; return (m >= 100 ? Math.round(m) : Math.round(m*100)/100) + " million"; }
+  if (n >= 1e3){ const k = n/1e3; return (k >= 100 ? Math.round(k) : Math.round(k*10)/10) + " thousand"; }
+  return Math.round(n) + " dollars";
+}
+// 取角色聲音；戰局內第一次取用時快照進 bidState，保證同一場同角色聲音固定
+function bidVoice(role){
+  if (bidState){
+    if (!bidState.voices && voiceRoles){
+      bidState.voices = {
+        auctioneer: voiceRoles.auctioneer,
+        rival: voiceRoles.rivals[bidState.rival % voiceRoles.rivals.length],
+        butler: voiceRoles.butler
+      };
+    }
+    if (bidState.voices) return bidState.voices[role] || bidState.voices.auctioneer;
+  }
+  if (!voiceRoles) return null;
+  return role === "rival" ? voiceRoles.rivals[0] : (voiceRoles[role] || voiceRoles.auctioneer);
+}
+// 競標語音核心：一批依序唸（如 對手喊價→拍賣官接話），只在開唸前 cancel 一次防疊。
+// 每個 utterance 永遠帶 en 系 lang，杜絕掉到系統中文預設聲。
+// voices 未載入策略＝「延後補唸」：掛起等 voiceschanged，逾時 1.2 秒仍直接帶 lang='en-GB' 發聲。
+function speakEnQueue(parts){
+  if (muted || !("speechSynthesis" in window)) return;
+  const go = ()=>{
+    if (muted) return;
+    speechSynthesis.cancel();   // 防疊
+    parts.forEach(part=>{
+      const u = new SpeechSynthesisUtterance(part.text);
+      u.lang = "en-GB";
+      const s = part.spec || bidVoice("auctioneer") || {};
+      if (s.voice){ u.voice = s.voice; u.lang = s.voice.lang || "en-GB"; }
+      u.pitch = s.pitch != null ? s.pitch : 1.1;
+      u.rate  = s.rate  != null ? s.rate  : 1.05;
+      speechSynthesis.speak(u);
+    });
+  };
+  if (!cachedVoices.length){
+    cachedVoices = speechSynthesis.getVoices();   // 再即時查一次
+    if (cachedVoices.length) buildVoiceRoles();
+  }
+  if (!cachedVoices.length){
+    pendingSpeech = go;   // 只留最新一批，舊的直接被蓋掉
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(()=>{
+      if (pendingSpeech){ const p = pendingSpeech; pendingSpeech = null; p(); }
+    }, 1200);
+    return;
+  }
+  go();
+}
+function speakAuctioneer(text){
+  speakEnQueue([{ text, spec: bidVoice("auctioneer") }]);
 }
 document.addEventListener("visibilitychange", ()=>{
   if (document.hidden && "speechSynthesis" in window) speechSynthesis.cancel();
@@ -667,17 +842,19 @@ function updateWingChips(){
 }
 function productCardHtml(p){
   return `
-    <div class="card">
+    <div class="card" data-pid="${p.id}">
       <div class="badges">
         <span class="lotbadge">LOT ${p.lot}</span>
         <span class="tierbadge t-${p.tier}">${p.tier}</span>
       </div>
+      <span class="bidbadge">${T().bid_live}</span>
       ${owned.has(p.id) ? '<span class="owned-tick">✓</span>' : ""}
       <img src="${p.img}" alt="${p["title_"+lang] || p.title_en}" data-open="${p.id}" loading="lazy" decoding="async">
       <div class="body">
         <h3 data-open="${p.id}">${p["title_"+lang] || p.title_en}</h3>
         <div class="tag">${p.artist} · ${p["medium_"+lang] || p.medium_en}</div>
-        <div class="price-row"><span class="was">Est. ${fmt(p.est)}</span><span class="now">${fmt(p.price)}</span></div>
+        <div class="price-row"><span class="was">Est. ${fmt(p.est)}</span><span class="now">${fmt(effPrice(p))}</span></div>
+        <div class="bid-status"></div>
         <button class="add" data-add="${p.id}">${T().d_add}</button>
       </div>
     </div>`;
@@ -691,6 +868,7 @@ function sponsorCardHtml(){
     </a>`;
 }
 function renderShop(){
+  cancelBidWar();   // 重繪會換掉卡片 DOM，先安全收掉進行中的戰局（不罰）
   updateWingChips();
   const list = wing ? PRODUCTS.filter(p=>p.wing===wing) : PRODUCTS;
   const out = [];
@@ -738,7 +916,7 @@ function renderHdr(){
 
 // ── cart / bids ──────────────────────────────────────────
 function cartTotal(){
-  return Object.entries(cart).reduce((s,[id,q])=>s+P(id).price*q,0);
+  return Object.entries(cart).reduce((s,[id,q])=>s+effPrice(P(id))*q,0);
 }
 function renderCart(){
   const e = Object.entries(cart);
@@ -748,7 +926,7 @@ function renderCart(){
       <img src="${p.img}" alt="" loading="lazy" decoding="async"><div class="n">${p["title_"+lang]||p.title_en}</div>
       <div class="qty">
         <button data-dec="${id}">−</button><span>${q}</span><button data-inc="${id}">＋</button>
-      </div><div class="p">${fmt(p.price*q)}</div>
+      </div><div class="p">${fmt(effPrice(p)*q)}</div>
     </div>`;}).join("")
     : `<div class="empty-cart">${T().cart_empty}</div>`;
   $("cartTotal").textContent = fmt(cartTotal());
@@ -769,6 +947,204 @@ function toast(msg){
   clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 1600);
 }
 
+// ── bid war（競標戰）────────────────────────────────────
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+// 加價幅度 = 現價 3%~8% 取整數漂亮值
+function niceBump(price){
+  const raw = Math.max(1, price * (0.03 + Math.random()*0.05));
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  return Math.max(1, Math.round(raw / mag) * mag);
+}
+// 找到這件拍品目前在畫面上的價格/狀態/卡片元素（列表卡＋詳情頁都接）
+function bidEls(id){
+  const cards = [...document.querySelectorAll(`.card[data-pid="${id}"]`)];
+  const nows = cards.map(c=>c.querySelector(".now")).filter(Boolean);
+  const statuses = cards.map(c=>c.querySelector(".bid-status")).filter(Boolean);
+  if (detailId === id && $("detail").classList.contains("open")){
+    cards.push(document.querySelector("#detail .dcard"));
+    nows.push($("dNow"));
+    statuses.push($("dBidStatus"));
+  }
+  return { cards, nows, statuses };
+}
+function setBidStatus(text, going){
+  if (!bidState) return;
+  bidEls(bidState.id).statuses.forEach(el=>{
+    el.innerHTML = text;
+    el.classList.add("show");
+    el.classList.toggle("going", !!going);
+  });
+}
+function updateBidPrice(from, to){
+  bidEls(bidState.id).nows.forEach(el=>animateNumber(el, from, to, 500));
+}
+function clearBidTimers(){
+  if (!bidState) return;
+  bidState.timers.forEach(clearTimeout);
+  bidState.timers = [];
+}
+function clearBidUI(id){
+  document.querySelectorAll(".sold-stamp").forEach(s=>s.remove());
+  const els = bidEls(id);
+  els.cards.forEach(c=>c && c.classList.remove("bidding"));
+  els.statuses.forEach(el=>{ el.classList.remove("show","going"); el.innerHTML = ""; });
+}
+// 重繪/切頁時安全收掉戰局（不罰、價格回到落槌價或原價）
+function cancelBidWar(){
+  if (!bidState) return;
+  clearBidTimers();
+  const id = bidState.id;
+  bidState = null;
+  clearBidUI(id);
+  pendingSpeech = null;   // 戰局收掉，掛起待唸的競標語音一併作廢
+  clearTimeout(pendingTimer);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+// 舉牌入口（卡片 data-add 與詳情頁 #dAdd 共用）
+function placeBid(id, btn){
+  if (btn){ btn.classList.remove("zap"); void btn.offsetWidth; btn.classList.add("zap"); }
+  if (bidState){
+    if (bidState.id !== id){ toast(T().bid_busy); return; }   // 一次只能一場
+    playerBid();
+    return;
+  }
+  const p = P(id); if (!p) return;
+  bidState = {
+    id,
+    price: effPrice(p),
+    round: 0,
+    leader: null,
+    rival: Math.floor(Math.random()*T().rival_names.length), // 每場隨機挑 1 個對手
+    rivalLeft: 2 + Math.floor(Math.random()*2),              // 對手最多回價 2~3 輪
+    rivalGone: false,
+    phase: "bid",
+    timers: [],
+    voices: null   // 開口時由 bidVoice() 快照，同一場內角色聲音固定
+  };
+  bidEls(id).cards.forEach(c=>c && c.classList.add("bidding"));
+  playerBid();
+}
+function playerBid(){
+  const st = bidState; if (!st) return;
+  clearBidTimers();
+  st.phase = "bid";
+  st.round++;
+  const from = st.price;
+  st.price += niceBump(st.price);
+  st.leader = "player";
+  updateBidPrice(from, st.price);
+  sfxBid(st.round);
+  speakAuctioneer(pick(AUCTIONEER_LINES.player).replace("{price}", fmt(st.price)));
+  setBidStatus(T().bid_you(fmt(st.price)));
+  if (st.rivalLeft > 0){
+    st.timers.push(setTimeout(rivalBid, 800 + Math.random()*1200)); // 0.8~2 秒後對手回價
+  } else {
+    rivalExitThenCountdown();
+  }
+}
+function rivalBid(){
+  const st = bidState; if (!st) return;
+  st.rivalLeft--;
+  st.round++;
+  const from = st.price;
+  st.price += niceBump(st.price);
+  st.leader = "rival";
+  updateBidPrice(from, st.price);
+  sfxTick();
+  const name = T().rival_names[st.rival];
+  setBidStatus(T().bid_rival(name, fmt(st.price)));
+  // 對手先用自己的聲音喊價（英文），拍賣官再接喊價
+  const rivalLines = AUCTIONEER_LINES.rival[st.rival] || AUCTIONEER_LINES.rival[0];
+  speakEnQueue([
+    { text: spokenPrice(st.price) + "!", spec: bidVoice("rival") },
+    { text: pick(rivalLines).replace("{price}", fmt(st.price)), spec: bidVoice("auctioneer") }
+  ]);
+  // 玩家 ~4 秒不跟 → 進倒數（屆時領先者是對手就判給對手）
+  st.timers.push(setTimeout(startCountdown, 4000));
+}
+function rivalExitThenCountdown(){
+  const st = bidState; if (!st) return;
+  if (!st.rivalGone){
+    st.rivalGone = true;
+    const name = T().rival_names[st.rival];
+    st.timers.push(setTimeout(()=>{ setBidStatus(T().bid_rival_exit(name)); sfxTick(); }, 700));
+    st.timers.push(setTimeout(startCountdown, 1700));
+  } else {
+    st.timers.push(setTimeout(startCountdown, 700));
+  }
+}
+function startCountdown(){
+  const st = bidState; if (!st) return;
+  st.phase = "countdown";
+  setBidStatus(T().bid_going1, true);
+  speakAuctioneer(AUCTIONEER_LINES.going1);
+  sfxTick();
+  st.timers.push(setTimeout(()=>{
+    setBidStatus(T().bid_going2, true);
+    speakAuctioneer(AUCTIONEER_LINES.going2);
+    sfxTick();
+  }, 1000));
+  st.timers.push(setTimeout(()=>{
+    (st.leader === "player") ? soldToPlayer() : soldToRival();
+  }, 2000));
+}
+function stampSold(id){
+  bidEls(id).cards.forEach(c=>{
+    if (!c) return;
+    const s = document.createElement("span");
+    s.className = "sold-stamp";
+    s.textContent = "SOLD";
+    c.appendChild(s);
+  });
+}
+function endBidWar(){
+  const st = bidState;
+  bidState = null;
+  if (!st) return;
+  // 注意：這裡「不要」清 pendingSpeech——soldToPlayer/soldToRival 是先喊 Sold 才進來，
+  // voices 未載入時那句正掛在 pendingSpeech，清了會吞掉 Sold。掛起句本身是單一格＋1.2s 逾時，
+  // 最多晚 1.2 秒唸出、不會堆積，強制中斷路徑（cancelBidWar）才需要作廢。
+  setTimeout(()=>{
+    if (bidState && bidState.id === st.id) return;   // 已開新戰局就別擦
+    clearBidUI(st.id);
+  }, 2000);
+}
+function soldToPlayer(){
+  const st = bidState; if (!st) return;
+  clearBidTimers();
+  const id = st.id, price = st.price;
+  hammerPrices[id] = price;   // 落槌價：購物車/結帳/省下金額都用它
+  persist();
+  sfxHammer();
+  speakAuctioneer(AUCTIONEER_LINES.sold);
+  setBidStatus(T().bid_sold, true);
+  stampSold(id);
+  cart[id] = (cart[id]||0) + 1;   // 沿用現有 cart 流程
+  renderHdr();
+  toast(T().bid_won(fmt(price)));
+  endBidWar();
+}
+function soldToRival(){
+  const st = bidState; if (!st) return;
+  clearBidTimers();
+  const id = st.id, p = P(id);
+  speakAuctioneer(AUCTIONEER_LINES.soldRival);
+  sfxLaugh();
+  const name = T().rival_names[st.rival];
+  setBidStatus(T().bid_lost(name), true);
+  const taunt = pick(T().bid_taunts);
+  toast(taunt);
+  // 競標戰內語音一律英文：嘲諷語音固定唸英文行（管家腔＝低 pitch en 聲），畫面 toast 照 UI 語言
+  const tauntEn = pick(I18N.en.bid_taunts);
+  const butlerSpec = bidVoice("butler");
+  setTimeout(()=>speakEnQueue([{ text: tauntEn, spec: butlerSpec }]), 2200);   // 等拍賣官講完再嘲諷
+  // 價格重置、可立刻重標（不做永久損失）
+  delete hammerPrices[id];
+  persist();
+  bidEls(id).nows.forEach(el=>animateNumber(el, st.price, p.price, 700));
+  endBidWar();
+}
+
 // ── detail ─────────────────────────────────────────────
 let detailId = null;
 function openDetail(id){
@@ -778,7 +1154,14 @@ function openDetail(id){
   $("dName").textContent = p["title_"+lang]||p.title_en;
   $("dTag").textContent  = p.artist + " · " + (p["medium_"+lang]||p.medium_en);
   $("dReview").textContent = p["quote_"+lang]||p.quote_en;
-  $("dWas").textContent = "Est. " + fmt(p.est); $("dNow").textContent = fmt(p.price);
+  $("dWas").textContent = "Est. " + fmt(p.est);
+  // 戰局進行中開詳情頁：顯示當前競標價並接上狀態樣式
+  const inWar = bidState && bidState.id === id;
+  $("dNow").textContent = fmt(inWar ? bidState.price : effPrice(p));
+  const dc = document.querySelector("#detail .dcard");
+  dc.classList.toggle("bidding", !!inWar);
+  const ds = $("dBidStatus");
+  if (!inWar){ ds.classList.remove("show","going"); ds.innerHTML = ""; }
   $("detail").classList.add("open");
 }
 
@@ -935,7 +1318,7 @@ document.addEventListener("click", e=>{
     return;
   }
   const add = e.target.closest("[data-add]");
-  if (add){ addToCart(add.dataset.add, add); return; }
+  if (add){ placeBid(add.dataset.add, add); return; }
   const op = e.target.closest("[data-open]");
   if (op && op.dataset.open){ openDetail(op.dataset.open); return; }
   const inc = e.target.closest("[data-inc]");
@@ -949,7 +1332,7 @@ $("cartBtn").onclick = ()=>{ renderCart(); openCart(true); };
 $("cartX").onclick = $("cartMask").onclick = ()=>openCart(false);
 $("checkoutBtn").onclick = startCheckout;
 $("detailMask").onclick = ()=>$("detail").classList.remove("open");
-$("dAdd").onclick = ()=>{ if(detailId) addToCart(detailId, $("dAdd")); $("detail").classList.remove("open"); };
+$("dAdd").onclick = ()=>{ if(detailId) placeBid(detailId, $("dAdd")); }; // 進競標戰，戰局中不關詳情頁
 $("hdrRankBtn").onclick = ()=>openRankModal(true);
 $("rankMask").onclick = $("rankClose").onclick = ()=>openRankModal(false);
 $("resBack").onclick = ()=>{
