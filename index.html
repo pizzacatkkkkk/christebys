@@ -135,7 +135,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(247,248,251,.92);
 .t-emerging{background:#8A93B2}.t-acclaimed{background:var(--blue)}
 .t-blue-chip{background:var(--pink)}.t-priceless{background:var(--gold);color:var(--navy)}
 .owned-tick{position:absolute;top:8px;right:8px;background:var(--cyan);color:var(--navy);
-  font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px}
+  font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;z-index:2}
 
 /* sponsor card (inserted every 12 lots in the auction grid) */
 .sponsor-card{grid-column:1/-1;align-items:center;text-decoration:none;
@@ -270,6 +270,44 @@ header{position:sticky;top:0;z-index:40;background:rgba(247,248,251,.92);
 .share-btns{display:flex;gap:8px;margin-top:12px}
 .share-btns .big-btn{font-size:13.5px;padding:12px}
 
+/* mascot hide & seek（雲寶每日捉迷藏） */
+.mz{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;overflow:hidden;
+  pointer-events:none;z-index:1}  /* 低於徽章層（badges 2/bidbadge 3/owned-tick 2/SOLD 6），高於卡片圖 */
+.mz img.mascot{position:absolute;width:26%;height:auto;aspect-ratio:auto;object-fit:contain;
+  background:none;pointer-events:auto;cursor:pointer;
+  filter:drop-shadow(0 2px 4px rgba(11,15,44,.3))}
+.mz.c0 .mascot{top:6%;left:-11%}
+.mz.c1 .mascot{top:6%;right:-11%}
+.mz.c2 .mascot{bottom:5%;left:-11%}
+.mz.c3 .mascot{bottom:5%;right:-11%}
+.mascot.wave{animation:mwave .5s ease-in-out 4}
+@keyframes mwave{0%,100%{transform:rotate(0)}30%{transform:rotate(-13deg) scale(1.06)}
+  70%{transform:rotate(9deg) scale(1.06)}}
+.mascot-chip{font-size:12px;padding:6px 10px}
+#mascotPop .m-img{width:130px;height:auto;animation:mwave .6s ease-in-out infinite}
+
+/* achievement wall（成就牆）*/
+.sub-chips{display:flex;gap:8px;padding:12px 14px 0}
+@media (min-width:760px){.sub-chips{padding:16px 24px 0}}
+.ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 14px}
+@media (min-width:760px){.ach-grid{grid-template-columns:repeat(4,1fr);gap:14px;padding:16px 24px}}
+.ach-frame{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 10px 12px;text-align:center;
+  box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px var(--gold),0 1px 4px rgba(11,15,44,.05)}
+.ach-frame.ach-locked{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px var(--line)}
+.ach-medal{font-size:34px;line-height:1}
+.ach-locked .ach-medal{filter:grayscale(1) brightness(.45) opacity(.5)}
+.ach-name{font-family:var(--serif);font-size:12.5px;font-weight:800;margin-top:7px;color:var(--navy);line-height:1.25}
+.ach-locked .ach-name{color:var(--muted);letter-spacing:2px}
+.ach-desc{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.35;font-weight:600;min-height:28px}
+.ach-date{font-size:9px;color:var(--muted);margin-top:5px;font-weight:700;letter-spacing:.3px}
+.ach-seal{position:absolute;top:6px;right:6px;background:var(--gold);color:var(--navy);
+  font-size:8px;font-weight:800;padding:3px 6px;border-radius:999px;letter-spacing:.5px;
+  transform:rotate(12deg);box-shadow:0 1px 3px rgba(11,15,44,.25)}
+.ach-frame.ach-new{animation:achlight .9s ease}
+@keyframes achlight{0%{filter:grayscale(1) brightness(.6);transform:scale(.9)}
+  60%{filter:none;transform:scale(1.06)}100%{transform:scale(1)}}
+
 /* footer */
 footer{margin:22px 14px 0;padding:18px;border-radius:18px;background:var(--card);
   border:1px solid var(--line);text-align:center}
@@ -278,6 +316,15 @@ footer a.gg{display:inline-block;margin-top:10px;background:var(--blue);color:#f
   font-size:14px;font-weight:800;padding:12px 22px;border-radius:14px;text-decoration:none}
 footer a.gg:active{transform:scale(.97)}
 footer .f2{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.5;font-weight:600}
+/* fake crowd（假現場人氣，純顯示） */
+.live-row{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:700;color:var(--navy)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#E5484D;flex:none;
+  animation:livepulse 1.8s ease-in-out infinite}
+@keyframes livepulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(229,72,77,.45)}
+  50%{opacity:.5;box-shadow:0 0 0 4px rgba(229,72,77,0)}}
+.dwatch{font-size:12px;color:var(--muted);font-weight:700;margin-top:6px}
+.bid-crowd{display:none;font-size:11px;font-weight:800;color:#B25900;margin-top:3px}
+.bid-crowd.show{display:block}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
   background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:10px 18px;
   border-radius:999px;z-index:90;transition:.25s;opacity:0}
@@ -291,11 +338,13 @@ footer .f2{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.5;f
     <div class="logo">Christeby's<span class="tm">™</span></div>
     <div class="chip">💰 <span class="amt" id="hdrSaved">$0</span></div>
     <button class="chip rank-chip" id="hdrRankBtn">🎩 <span class="rk" id="hdrRank">—</span></button>
+    <button class="chip mascot-chip" id="mascotChip" style="display:none"></button>
     <button class="lang-btn" id="langBtn">中</button>
     <button class="lang-btn" id="muteBtn">🔊</button>
     <button class="cart-btn" id="cartBtn">📋<span class="badge" id="cartBadge" style="display:none">0</span></button>
   </div>
   <div class="tagline" data-i="hdr_tag"></div>
+  <div class="live-row"><span class="live-dot"></span><span id="crowdLobbyTxt"></span></div>
 </header>
 
 <div class="tabs">
@@ -324,7 +373,15 @@ footer .f2{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.5;f
     <p id="collSub"></p>
     <div class="prog"><i id="collProg" style="width:0%"></i></div>
   </div>
+  <div class="sub-chips">
+    <button class="wchip on" id="subCollBtn" data-i="sub_coll"></button>
+    <button class="wchip" id="subAchBtn" data-i="sub_ach"></button>
+  </div>
   <div id="collGrid"></div>
+  <div id="achWrap" style="display:none">
+    <div class="coll-sec-head"><span data-i="ach_h"></span><span class="cnt" id="achCount"></span></div>
+    <div class="ach-grid" id="achGrid"></div>
+  </div>
 </div>
 
 <footer>
@@ -349,12 +406,15 @@ footer .f2{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.5;f
   <div class="dm" id="detailMask"></div>
   <div class="dcard">
     <img id="dImg" alt="">
+    <div class="mz" id="dMz" style="display:none"><img class="mascot" id="dMascot" alt="Cloudy"></div>
     <div class="dbody">
       <h2 id="dName"></h2>
       <div class="tag" id="dTag"></div>
+      <div class="dwatch" id="dWatch"></div>
       <div class="catalogue">“<span id="dReview"></span>”<span class="byline">— Christeby's Catalogue</span></div>
       <div class="dprice"><span class="was" id="dWas"></span><span class="now" id="dNow"></span></div>
       <div class="bid-status" id="dBidStatus"></div>
+      <div class="bid-crowd" id="dBidCrowd"></div>
       <button class="big-btn blue" id="dAdd" data-i="d_add"></button>
     </div>
   </div>
@@ -409,11 +469,54 @@ footer .f2{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.5;f
   </div>
 </div>
 
+<!-- mascot found overlay（找到雲寶） -->
+<div class="result" id="mascotPop">
+  <img class="m-img" id="mPopImg" alt="Cloudy">
+  <div class="res-h" data-i="mascot_found_h"></div>
+  <div class="res-saved-cap" style="margin-top:16px" data-i="mascot_cap"></div>
+  <div class="res-saved" id="mReward">$0</div>
+  <div class="res-life" id="mStreak"></div>
+  <div class="res-btns">
+    <button class="big-btn gold" id="mClose" data-i="mascot_close"></button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const PRODUCTS = [{"id": "banana-duct-taped", "lot": 1, "title_en": "Banana Duct-Taped Slightly Higher", "title_zh": "貼得比較高的香蕉", "artist": "Jort Vandelay", "medium_en": "Banana, duct tape, audacity", "medium_zh": "香蕉、膠帶、膽識", "quote_en": "By raising the banana 14 centimeters, the artist asks: what if up?", "quote_zh": "藝術家把香蕉抬高 14 公分，是在追問：如果往上呢？", "est": 6800000, "price": 7200000, "tier": "priceless", "wing": "art", "img": "img/banana-duct-taped.jpg"}, {"id": "kid-could-do-that", "lot": 2, "title_en": "Untitled (My Kid Could Do That)", "title_zh": "無題（我家小孩也會畫）", "artist": "Mirabelle Ossuary-Finch", "medium_en": "Finger paint on canvas, generational wealth", "medium_zh": "手指畫顏料、畫布、世襲財富", "quote_en": "Your kid did not do that. Your kid lacks the market access.", "quote_zh": "你家小孩畫不出這個。你家小孩沒有市場人脈。", "est": 3200000, "price": 3800000, "tier": "blue-chip", "wing": "art", "img": "img/kid-could-do-that.jpg"}, {"id": "nothing-but-louder", "lot": 3, "title_en": "Nothing, But Louder", "title_zh": "無，但更大聲", "artist": "Quentin Absence", "medium_en": "Air, provenance", "medium_zh": "空氣、來源證明", "quote_en": "The plinth is empty. The waiting list is not.", "quote_zh": "展台是空的。候補名單不是。", "est": 1400000, "price": 1900000, "tier": "acclaimed", "wing": "art", "img": "img/nothing-but-louder.jpg"}, {"id": "dot-red", "lot": 4, "title_en": "Dot (Red)", "title_zh": "點（紅）", "artist": "Solene Marchetti-Vane", "medium_en": "One dot, oil on linen", "medium_zh": "一個點、油彩、亞麻布", "quote_en": "It is not a red dot. It is THE red dot.", "quote_zh": "這不是一個紅點。這是那個紅點。", "est": 9000000, "price": 12000000, "tier": "priceless", "wing": "art", "img": "img/dot-red.jpg"}, {"id": "wifi-router-five-bars", "lot": 5, "title_en": "Five Bars (Study in Trust)", "title_zh": "滿格的信任", "artist": "Baxter Cumulonimbus", "medium_en": "WiFi router, blinking LEDs, unlimited data plan", "medium_zh": "無線路由器、閃爍指示燈、吃到飽方案", "quote_en": "The signal never wavers. Neither does the artist's faith in connectivity as the last true intimacy.", "quote_zh": "訊號從不動搖，就像藝術家對『連線就是親密』的信仰一樣堅定。", "est": 210000, "price": 260000, "tier": "emerging", "wing": "art", "img": "img/wifi-router-five-bars.jpg"}, {"id": "office-stapler-reliquary", "lot": 6, "title_en": "The Office Reliquary", "title_zh": "釘書機聖物盒", "artist": "Prudence Staplewright", "medium_en": "Stapler, staples, quiet resentment", "medium_zh": "釘書機、釘書針、無聲的怨氣", "quote_en": "Every click is a small violence the artist forgives us for.", "quote_zh": "每一次喀嚓，都是藝術家原諒我們的一次小暴行。", "est": 240000, "price": 310000, "tier": "emerging", "wing": "art", "img": "img/office-stapler-reliquary.jpg"}, {"id": "lost-sock-study", "lot": 7, "title_en": "Lost Sock (Study)", "title_zh": "消失的另一隻襪子（研究）", "artist": "Otto Threadgood", "medium_en": "Single grey sock, drywall nail, grief", "medium_zh": "單隻灰襪、牆釘、哀傷", "quote_en": "Where its partner went is not the point. The point is that we all ask.", "quote_zh": "另一隻去哪了不重要，重要的是我們都問過。", "est": 190000, "price": 240000, "tier": "emerging", "wing": "art", "img": "img/lost-sock-study.jpg"}, {"id": "parking-receipt-validated", "lot": 8, "title_en": "Validated", "title_zh": "驗證過的（停車券）", "artist": "Delphine Vouchers-Rey", "medium_en": "Crumpled parking receipt, thermal paper fading in real time", "medium_zh": "揉皺的停車券、感熱紙、正在消失的字跡", "quote_en": "A record that erases itself is the truest kind of honesty.", "quote_zh": "會自己消失的紀錄，才是最誠實的紀錄。", "est": 185000, "price": 230000, "tier": "emerging", "wing": "art", "img": "img/parking-receipt-validated.jpg"}, {"id": "post-it-todo", "lot": 9, "title_en": "Untitled (TODO)", "title_zh": "無題（待辦事項）", "artist": "Casimir Notekeeper", "medium_en": "Post-it note, ballpoint pen, unresolved intention", "medium_zh": "便利貼、原子筆、未完成的意圖", "quote_en": "The task is never named. That is the task.", "quote_zh": "待辦事項寫的是什麼不重要，重要的是它永遠待辦。", "est": 200000, "price": 260000, "tier": "emerging", "wing": "art", "img": "img/post-it-todo.jpg"}, {"id": "airpods-half-pair", "lot": 10, "title_en": "Half Pair", "title_zh": "少一顆的那組", "artist": "Yolanda Buds-Marchetti", "medium_en": "Charging case, one earbud, absence", "medium_zh": "充電盒、一顆耳機、缺席", "quote_en": "Completeness was never the assignment.", "quote_zh": "完整從來不是這件作品的任務。", "est": 260000, "price": 340000, "tier": "emerging", "wing": "art", "img": "img/airpods-half-pair.jpg"}, {"id": "qr-code-menu", "lot": 11, "title_en": "Scan to Feel Something", "title_zh": "掃描以獲得感動", "artist": "Reginald Scanlon-Wu", "medium_en": "Laminated QR code, table tent, longing", "medium_zh": "護貝 QR code、桌卡、渴望", "quote_en": "The code resolves to nothing. The scanning is the artwork.", "quote_zh": "掃了其實沒有連結，掃這個動作本身才是作品。", "est": 220000, "price": 280000, "tier": "emerging", "wing": "art", "img": "img/qr-code-menu.jpg"}, {"id": "traffic-cone-site-visit", "lot": 12, "title_en": "Site Visit", "title_zh": "工地巡禮", "artist": "Marisol Detour", "medium_en": "Traffic cone, caution, institutional critique", "medium_zh": "交通錐、警戒、體制批判", "quote_en": "The cone does not block the path. It IS the path.", "quote_zh": "錐子不是用來擋路的，錐子本身就是路。", "est": 300000, "price": 380000, "tier": "emerging", "wing": "art", "img": "img/traffic-cone-site-visit.jpg"}, {"id": "roomba-pilgrimage", "lot": 13, "title_en": "The Pilgrimage", "title_zh": "朝聖之路（卡住版）", "artist": "Fennimore Dustworth", "medium_en": "Robot vacuum, table leg, futility", "medium_zh": "掃地機器人、桌腳、徒勞", "quote_en": "It has been circling the same leg for six hours. We should all be so devoted.", "quote_zh": "它已經繞著同一根桌腳轉了六小時。我們都該有這種毅力。", "est": 1200000, "price": 1600000, "tier": "acclaimed", "wing": "art", "img": "img/roomba-pilgrimage.jpg"}, {"id": "melted-candle-entropy", "lot": 14, "title_en": "Entropy Study No. 4", "title_zh": "熵之研究第四號", "artist": "Ingrid Waxely-Thorne", "medium_en": "Candle wax, gravity, time", "medium_zh": "蠟、重力、時間", "quote_en": "The candle does not burn. It simply gives up, beautifully.", "quote_zh": "蠟燭沒有燃燒，它只是優雅地放棄了。", "est": 1500000, "price": 2100000, "tier": "acclaimed", "wing": "art", "img": "img/melted-candle-entropy.jpg"}, {"id": "cracked-phone-screen", "lot": 15, "title_en": "Shattuck Variations", "title_zh": "裂痕變奏曲", "artist": "Dashiell Fracture-Combe", "medium_en": "Cracked smartphone screen, spiderweb fracture, warranty void", "medium_zh": "碎裂手機螢幕、蜘蛛網裂紋、保固失效", "quote_en": "Every crack radiates from a single point of contact with reality.", "quote_zh": "每一道裂痕，都是從『現實撞上來』的那一點開始擴散的。", "est": 1100000, "price": 1500000, "tier": "acclaimed", "wing": "art", "img": "img/cracked-phone-screen.jpg"}, {"id": "latte-stain-oat", "lot": 16, "title_en": "Untitled (Oat)", "title_zh": "無題（燕麥拿鐵漬）", "artist": "Persimmon Milquetoast-Grun", "medium_en": "Spilled oat milk latte, canvas, morning regret", "medium_zh": "灑出的燕麥拿鐵、畫布、晨間悔恨", "quote_en": "The stain composes itself. The artist merely failed to hold the cup.", "quote_zh": "污漬自己構圖，藝術家只是剛好沒拿穩杯子。", "est": 1300000, "price": 1800000, "tier": "acclaimed", "wing": "art", "img": "img/latte-stain-oat.jpg"}, {"id": "tangled-charging-cable", "lot": 17, "title_en": "The Knot Problem", "title_zh": "解不開的線", "artist": "Halcyon Cablewright", "medium_en": "Charging cable, tangle, unresolved tension", "medium_zh": "充電線、死結、未解的張力", "quote_en": "No one has ever untangled it. No one ever will. That is the piece.", "quote_zh": "沒有人解開過它，以後也不會。這就是作品本身。", "est": 1000000, "price": 1400000, "tier": "acclaimed", "wing": "art", "img": "img/tangled-charging-cable.jpg"}, {"id": "deflated-exercise-ball", "lot": 18, "title_en": "Rest Day", "title_zh": "休息日", "artist": "Bertram Limpston-Wynne", "medium_en": "Deflated exercise ball, ambition, Tuesday", "medium_zh": "洩氣健身球、野心、星期二", "quote_en": "The ball has given up on cardio. Haven't we all.", "quote_zh": "球已經放棄有氧運動了，我們不也是嗎。", "est": 1600000, "price": 2200000, "tier": "acclaimed", "wing": "art", "img": "img/deflated-exercise-ball.jpg"}, {"id": "fluorescent-tube-hum", "lot": 19, "title_en": "Vertical Hum", "title_zh": "垂直的嗡鳴", "artist": "Electra Humboldt-Fluor", "medium_en": "Fluorescent light tube, wall, low hum", "medium_zh": "日光燈管、牆面、低頻嗡鳴", "quote_en": "It hums a single note that has never once resolved.", "quote_zh": "它嗡嗡作響，那個音從未解決過。", "est": 1800000, "price": 2500000, "tier": "acclaimed", "wing": "art", "img": "img/fluorescent-tube-hum.jpg"}, {"id": "shopping-cart-wheel", "lot": 20, "title_en": "The Fourth Wheel", "title_zh": "第四顆輪子", "artist": "Wendell Axel-Carriage", "medium_en": "Shopping cart, one malfunctioning wheel, chaos theory", "medium_zh": "購物推車、一顆壞掉的輪子、混沌理論", "quote_en": "It pulls left because the universe pulls left. The cart just admits it.", "quote_zh": "它會往左偏，是因為宇宙本來就往左偏，推車只是誠實而已。", "est": 1400000, "price": 1900000, "tier": "acclaimed", "wing": "art", "img": "img/shopping-cart-wheel.jpg"}, {"id": "amazon-boxes-prime", "lot": 21, "title_en": "Prime Condition", "title_zh": "極致狀態（隔日到貨）", "artist": "Priya Boxwood-Sterne", "medium_en": "Unopened cardboard delivery boxes, tape, anticipation", "medium_zh": "未拆封紙箱、膠帶、期待感", "quote_en": "The contents no longer matter. Only the promise of arrival.", "quote_zh": "裡面裝什麼已經不重要了，重要的是『它會來』這件事。", "est": 3400000, "price": 4200000, "tier": "blue-chip", "wing": "art", "img": "img/amazon-boxes-prime.jpg"}, {"id": "treadmill-marathon", "lot": 22, "title_en": "The Marathon", "title_zh": "馬拉松（沒有人在跑）", "artist": "Cormac Treadstone-Vail", "medium_en": "Treadmill, motor, motion without a body", "medium_zh": "跑步機、馬達、沒有身體的運動", "quote_en": "It has run eleven miles today. It has gone nowhere. So have we.", "quote_zh": "它今天已經跑了十一英里，哪裡都沒到。我們也是。", "est": 5200000, "price": 6800000, "tier": "blue-chip", "wing": "art", "img": "img/treadmill-marathon.jpg"}, {"id": "crushed-soda-can", "lot": 23, "title_en": "Impact Study", "title_zh": "撞擊研究", "artist": "Genevieve Crushendo", "medium_en": "Crushed aluminum can, the artist's own footprint, closure", "medium_zh": "被踩扁的鋁罐、藝術家本人的腳印、了結", "quote_en": "The crush was decisive. Everything after has been commentary.", "quote_zh": "那一腳踩得很果斷，之後的一切都只是註解。", "est": 3800000, "price": 5100000, "tier": "blue-chip", "wing": "art", "img": "img/crushed-soda-can.jpg"}, {"id": "protein-powder-continent", "lot": 24, "title_en": "New Territories", "title_zh": "新大陸（乳清蛋白版）", "artist": "Atticus Wheyfield", "medium_en": "Spilled whey protein powder, gym floor, cartography", "medium_zh": "灑出的乳清蛋白粉、健身房地板、製圖學", "quote_en": "The spill maps a continent no one asked for and everyone recognizes.", "quote_zh": "灑出來的粉末畫出了一塊沒人要求、卻人人都認得的大陸。", "est": 4600000, "price": 6200000, "tier": "blue-chip", "wing": "art", "img": "img/protein-powder-continent.jpg"}, {"id": "blank-powerpoint-slide", "lot": 25, "title_en": "Slide 1 of 47", "title_zh": "第 1 頁，共 47 頁", "artist": "Solange Bulletpoint-Hume", "medium_en": "Projected slide, blank, corporate silence", "medium_zh": "投影片、空白、企業式沉默", "quote_en": "There were forty-six more. We will never see them. That is the mercy.", "quote_zh": "後面還有四十六頁，我們永遠不會看到，這是一種慈悲。", "est": 3200000, "price": 4400000, "tier": "blue-chip", "wing": "art", "img": "img/blank-powerpoint-slide.jpg"}, {"id": "stress-ball-bronze", "lot": 26, "title_en": "Squeeze (Cast)", "title_zh": "捏一下（鑄銅版）", "artist": "Ferdinand Stressley-Combe", "medium_en": "Bronze, cast from a stress ball mid-squeeze", "medium_zh": "青銅、以捏扁瞬間的紓壓球翻模鑄造", "quote_en": "The artist froze a single squeeze in bronze so the anxiety could outlive us.", "quote_zh": "藝術家把捏一下的瞬間鑄成青銅，讓焦慮活得比我們都久。", "est": 5800000, "price": 7500000, "tier": "blue-chip", "wing": "art", "img": "img/stress-ball-bronze.jpg"}, {"id": "wilted-office-plant", "lot": 27, "title_en": "Q3 Growth", "title_zh": "第三季成長", "artist": "Odalys Q3-Fernsby", "medium_en": "Wilted office plant, gold pot, unmet targets", "medium_zh": "枯萎的辦公室植物、金色花盆、未達標的業績", "quote_en": "It was watered exactly as often as it was noticed.", "quote_zh": "它被澆水的頻率，剛好等於被注意到的頻率。", "est": 3900000, "price": 5300000, "tier": "blue-chip", "wing": "art", "img": "img/wilted-office-plant.jpg"}, {"id": "ai-chatbot-transcript", "lot": 28, "title_en": "I Am Not a Robot (Diptych)", "title_zh": "我不是機器人（雙聯作）", "artist": "Cassius Neural-Whitfield", "medium_en": "Printed chatbot transcript, gold leaf, existential dread", "medium_zh": "列印的聊天機器人對話紀錄、金箔、存在焦慮", "quote_en": "Neither party in this conversation is certain it exists. That is the sublime.", "quote_zh": "對話裡沒有一方確定自己存在，這就是崇高。", "est": 10500000, "price": 13800000, "tier": "priceless", "wing": "art", "img": "img/ai-chatbot-transcript.jpg"}, {"id": "burnt-marshmallow", "lot": 29, "title_en": "Campfire Requiem", "title_zh": "營火安魂曲", "artist": "Marlowe Singemore", "medium_en": "One burnt marshmallow, ash, childhood", "medium_zh": "一顆烤焦的棉花糖、灰燼、童年", "quote_en": "It caught fire the moment we looked away. So did everything good.", "quote_zh": "我們一移開視線它就燒焦了，所有美好的事物都是這樣。", "est": 9600000, "price": 12400000, "tier": "priceless", "wing": "art", "img": "img/burnt-marshmallow.jpg"}, {"id": "umbrella-indoors", "lot": 30, "title_en": "Bad Luck (Interior)", "title_zh": "厄運（室內版）", "artist": "Perpetua Jinxley-Rain", "medium_en": "Opened umbrella, superstition, gallery ceiling", "medium_zh": "撐開的雨傘、迷信、美術館天花板", "quote_en": "The artist opened it indoors on purpose. Someone had to take the risk for us.", "quote_zh": "藝術家故意在室內撐開它，總要有人替我們承擔這個風險。", "est": 11200000, "price": 14900000, "tier": "priceless", "wing": "art", "img": "img/umbrella-indoors.jpg"}, {"id": "popsicle-puddle", "lot": 31, "title_en": "Popsicle (Puddle Study)", "title_zh": "冰棒（融化研究）", "artist": "Sorrel Popsicola-Vance", "medium_en": "Melted popsicle, wooden stick, cast resin", "medium_zh": "融化的冰棒、木棒、鑄樹脂", "quote_en": "It melted exactly once, and the artist made sure it would never do it again.", "quote_zh": "它只融化過一次，藝術家確保它再也不會融化第二次。", "est": 210000, "price": 270000, "tier": "emerging", "wing": "art", "img": "img/popsicle-puddle.jpg"}, {"id": "towel-tower", "lot": 32, "title_en": "Tower of Terry", "title_zh": "毛巾塔", "artist": "Trudy Terrycloth-Byrne", "medium_en": "Folded gym towels, stacked, discipline", "medium_zh": "折疊健身毛巾、堆疊、自律", "quote_en": "Each fold represents a rep the artist did not actually complete.", "quote_zh": "每一次摺疊，都代表藝術家沒有真的做完的一下訓練。", "est": 1200000, "price": 1600000, "tier": "acclaimed", "wing": "art", "img": "img/towel-tower.jpg"}, {"id": "air-dancer-deflated", "lot": 33, "title_en": "Wind Rest", "title_zh": "風的休息", "artist": "Balthazar Windloose-Farr", "medium_en": "Inflatable tube dancer, deflated, stillness", "medium_zh": "充氣舞偶、洩氣、靜止", "quote_en": "For once, it is not waving at anyone. We should learn from it.", "quote_zh": "它終於不用對誰揮手了，我們該向它學習。", "est": 3600000, "price": 4800000, "tier": "blue-chip", "wing": "art", "img": "img/air-dancer-deflated.jpg"}, {"id": "gravel-pile", "lot": 34, "title_en": "Untitled Terrain", "title_zh": "無題地形", "artist": "Marguerite Gravelle-Ashcombe", "medium_en": "Landscaping gravel, floor, elevation", "medium_zh": "造景碎石、地板、海拔", "quote_en": "It is the only honest topography in the building.", "quote_zh": "這是這棟建築裡唯一誠實的地形。", "est": 260000, "price": 340000, "tier": "emerging", "wing": "art", "img": "img/gravel-pile.jpg"}, {"id": "spaghetti-one-noodle", "lot": 35, "title_en": "One Noodle", "title_zh": "一根麵", "artist": "Linus Alfredo-Thorne", "medium_en": "Single strand of spaghetti, ceramic plate, restraint", "medium_zh": "一根義大利麵、瓷盤、克制", "quote_en": "The artist plated one noodle and called it a self-portrait.", "quote_zh": "藝術家只擺了一根麵，並稱之為自畫像。", "est": 1500000, "price": 2000000, "tier": "acclaimed", "wing": "art", "img": "img/spaghetti-one-noodle.jpg"}, {"id": "fitness-tracker-zero", "lot": 36, "title_en": "Zero (Self Portrait)", "title_zh": "零（自畫像）", "artist": "Petra Stepcount-Nyle", "medium_en": "Fitness tracker screen, projected large, shame", "medium_zh": "健身手環螢幕、放大投影、羞愧", "quote_en": "Zero steps. Infinite reflection.", "quote_zh": "零步數，無限的自我反省。", "est": 9800000, "price": 12900000, "tier": "priceless", "wing": "art", "img": "img/fitness-tracker-zero.jpg"}, {"id": "manchu-han-imperial-feast", "lot": 37, "title_en": "The Manchu Han Imperial Feast (All 108 Courses, None Of Which You Can Finish)", "title_zh": "滿漢全席全席（108道菜，沒有一道你吃得完）", "artist": "The Fortune Banquet Collective", "medium_en": "108 dishes, three days of labor, one Instagram story", "medium_zh": "108道菜、三天工時、換來一則限時動態", "quote_en": "History's most extravagant meal, now available on Tuesday.", "quote_zh": "史上最鋪張的一頓飯，現在週二也點得到。", "est": 410000, "price": 498000, "tier": "priceless", "wing": "food", "img": "img/manchu-han-imperial-feast.jpg"}, {"id": "white-truffle-hoard", "lot": 38, "title_en": "Le Trésor Blanc (White Truffle, By The Kilo, By The Regret)", "title_zh": "白色寶藏（白松露論公斤秤，論後悔算）", "artist": "Atelier Vionnet Truffault", "medium_en": "1.1kg Alba white truffle, a microplane, your rent money", "medium_zh": "1.1公斤艾巴白松露、一支刨刀、你的房租", "quote_en": "Shaved tableside so you may watch your net worth aerosolize.", "quote_zh": "現場桌邊刨削，讓您親眼看著身家化為粉塵。", "est": 142000, "price": 186000, "tier": "priceless", "wing": "food", "img": "img/white-truffle-hoard.jpg"}, {"id": "gold-leaf-caviar-tower", "lot": 39, "title_en": "Caviar, But It's Wearing Jewelry (24K Gold Leaf Service)", "title_zh": "戴著首飾的魚子醬（24K金箔禮遇）", "artist": "House of Sturgeon & Salt", "medium_en": "Almas caviar, mother-of-pearl spoon, edible gold leaf, your fiduciary's disapproval", "medium_zh": "皇家魚子醬、珍珠母匙、可食用金箔、理財顧問的皺眉", "quote_en": "The gold does nothing for the flavor. It does everything for the story.", "quote_zh": "金箔對味道毫無幫助，對故事卻無所不能。", "est": 178000, "price": 215000, "tier": "priceless", "wing": "food", "img": "img/gold-leaf-caviar-tower.jpg"}, {"id": "a5-wagyu-tomahawk", "lot": 40, "title_en": "A5 Wagyu Tomahawk (Marbled Like Your Excuses)", "title_zh": "A5和牛戰斧（油花多得跟你的藉口一樣）", "artist": "Chef Otto Marrowquist", "medium_en": "1.8kg A5 Kagoshima tomahawk, binchotan char, tableside carving", "medium_zh": "1.8公斤A5鹿兒島戰斧牛排、備長炭炙燒、桌邊分切", "quote_en": "Each bite melts. Your savings account follows shortly after.", "quote_zh": "每一口都在融化。您的存款緊隨其後。", "est": 36000, "price": 48000, "tier": "blue-chip", "wing": "food", "img": "img/a5-wagyu-tomahawk.jpg"}, {"id": "bluefin-otoro-block", "lot": 41, "title_en": "Otoro, Whole Block (The Belly Of The Beast, Literally)", "title_zh": "整塊黑鮪魚大腹（字面意義上的野獸腹部）", "artist": "Chef Kenji Umami-Vance", "medium_en": "4kg bluefin tuna belly, single ice block, one very nervous auctioneer", "medium_zh": "4公斤黑鮪魚大腹、單一冰塊保鮮、一位非常緊張的拍賣官", "quote_en": "Flown in this morning by a fish with a better travel budget than you.", "quote_zh": "今早直送，這條魚的差旅預算比你還高。", "est": 47000, "price": 62000, "tier": "blue-chip", "wing": "food", "img": "img/bluefin-otoro-block.jpg"}, {"id": "whole-imperial-lobster-feast", "lot": 42, "title_en": "Le Homard Impérial (Six Lobsters, One Table, Zero Chill)", "title_zh": "帝王龍蝦宴（六隻龍蝦，一張桌，零冷靜）", "artist": "The Crustacean Bureau", "medium_en": "Six whole Nova Scotia lobsters, drawn butter fountain, existential dread", "medium_zh": "六隻整隻新斯科細亞龍蝦、奶油噴泉、存在主義式恐慌", "quote_en": "Serves four. Humbles everyone.", "quote_zh": "四人份的量，全桌的謙卑。", "est": 27500, "price": 34000, "tier": "blue-chip", "wing": "food", "img": "img/whole-imperial-lobster-feast.jpg"}, {"id": "beluga-caviar-service", "lot": 43, "title_en": "Beluga, The Original Flex (Tin Of Reckless Confidence)", "title_zh": "貝魯加魚子醬（一罐魯莽自信）", "artist": "The Roe Exchange", "medium_en": "1kg tin Beluga caviar, blini, crème fraîche, financial recklessness", "medium_zh": "1公斤貝魯加魚子醬罐、薄煎餅、法式酸奶油、財務衝動", "quote_en": "Each pearl represents a decision you will not be making twice.", "quote_zh": "每一顆魚子都代表一個您不會做第二次的決定。", "est": 44000, "price": 58000, "tier": "blue-chip", "wing": "food", "img": "img/beluga-caviar-service.jpg"}, {"id": "buddha-jumps-over-the-wall", "lot": 44, "title_en": "Buddha Jumps Over The Wall (He Had Reasons)", "title_zh": "佛跳牆（他跳是有原因的）", "artist": "Chef Lucienne Poachard", "medium_en": "Abalone, sea cucumber, shark fin substitute, 18 other ingredients, one clay jar, three days of simmering", "medium_zh": "鮑魚、海參、魚翅替代品、另外18種食材、一只陶罐、三天文火慢燉", "quote_en": "Legend says the aroma alone converted a monk. We believe it.", "quote_zh": "傳說光聞香氣就讓和尚破戒。我們選擇相信。", "est": 24000, "price": 31000, "tier": "blue-chip", "wing": "food", "img": "img/buddha-jumps-over-the-wall.jpg"}, {"id": "foie-gras-terrine-reserve", "lot": 45, "title_en": "Foie Gras Terrine (Ethically Complicated, Extremely Delicious)", "title_zh": "鵝肝醬凍派（道德掙扎，極致美味）", "artist": "Atelier Foie et Fortune", "medium_en": "Duck liver terrine, sauternes gelée, brioche, mild guilt", "medium_zh": "鴨肝凍派、蘇玳貴腐酒凍、布里歐許、一絲愧疚", "quote_en": "We do not discuss how it's made. We discuss how it tastes.", "quote_zh": "我們不談製程，只談口感。", "est": 6100, "price": 8200, "tier": "acclaimed", "wing": "food", "img": "img/foie-gras-terrine-reserve.jpg"}, {"id": "alaskan-king-crab-tower", "lot": 46, "title_en": "King Crab Tower (Engineered Like A Small Building)", "title_zh": "帝王蟹塔（結構堪比小型建築）", "artist": "The Tidal Larder", "medium_en": "1.2kg Alaskan king crab legs, citrus butter, architectural ambition", "medium_zh": "1.2公斤阿拉斯加帝王蟹腳、柑橘奶油、建築野心", "quote_en": "Structurally sound. Financially less so.", "quote_zh": "結構上很穩固，財務上不太穩固。", "est": 4800, "price": 6400, "tier": "acclaimed", "wing": "food", "img": "img/alaskan-king-crab-tower.jpg"}, {"id": "vintage-champagne-magnum", "lot": 47, "title_en": "Vintage Champagne, Magnum (Bubbles With A Backstory)", "title_zh": "年份香檳，超大瓶裝（有身世的氣泡）", "artist": "Domaine Bulle & Regret", "medium_en": "1.5L magnum, single vintage, cellar-aged, one very good story for the toast", "medium_zh": "1.5公升超大瓶、單一年份、窖藏陳釀、敬酒詞自帶故事", "quote_en": "Every bubble took decades to become this disappointed in your budget.", "quote_zh": "每一顆氣泡都花了幾十年，才學會嫌棄您的預算。", "est": 13000, "price": 18500, "tier": "acclaimed", "wing": "food", "img": "img/vintage-champagne-magnum.jpg"}, {"id": "kobe-sashimi-selection", "lot": 48, "title_en": "Kobe Beef, Served Raw (Because Cooking It Would Be Rude)", "title_zh": "神戶牛生食盛盤（煮熟太失禮）", "artist": "The Marbling Society", "medium_en": "Thin-sliced Kobe beef sashimi, yuzu ponzu, gold flake garnish", "medium_zh": "薄切神戶牛生肉片、柚子醋、金箔點綴", "quote_en": "It dissolves before you can regret the price.", "quote_zh": "還來不及後悔價格，它就先融化了。", "est": 7200, "price": 9800, "tier": "acclaimed", "wing": "food", "img": "img/kobe-sashimi-selection.jpg"}, {"id": "michelin-tasting-menu-omakase", "lot": 49, "title_en": "The 19-Course Tasting Menu (You Will Not Remember Course 7)", "title_zh": "19道套餐（你不會記得第7道是什麼）", "artist": "Chef Bellamy Reduction", "medium_en": "19 courses, four hours, one bathroom break, zero regrets until the bill", "medium_zh": "19道菜、四小時、一次如廁機會、直到帳單來之前零悔意", "quote_en": "Each course is smaller than the last. The bill is not.", "quote_zh": "每一道菜都比上一道小，帳單可不會跟著縮水。", "est": 16500, "price": 22000, "tier": "acclaimed", "wing": "food", "img": "img/michelin-tasting-menu-omakase.jpg"}, {"id": "aged-balsamic-tradizionale", "lot": 50, "title_en": "25-Year Balsamic (Vinegar That Went To Finishing School)", "title_zh": "25年巴薩米克醋（讀過貴族學校的醋）", "artist": "Casa del Aceto Nero", "medium_en": "100ml bottle, 25-year Tradizionale, wooden barrel aged, three drops per dish", "medium_zh": "100ml瓶裝、25年傳統釀造、木桶陳年、每道菜限滴三滴", "quote_en": "It is, technically, still vinegar. Please do not say that at the table.", "quote_zh": "嚴格來說它還是醋。麻煩餐桌上別這樣講。", "est": 1900, "price": 2800, "tier": "emerging", "wing": "food", "img": "img/aged-balsamic-tradizionale.jpg"}, {"id": "saffron-by-the-gram", "lot": 51, "title_en": "Saffron, By The Gram (The World's Most Expensive Seasoning, Allegedly)", "title_zh": "番紅花，論克秤（號稱世界最貴的調味料）", "artist": "Saffron & Sons Provisioning", "medium_en": "5g hand-picked saffron threads, glass vial, wax seal", "medium_zh": "5克手摘番紅花絲、玻璃瓶、火漆封印", "quote_en": "It takes 150 flowers to fill this vial. It takes one dish to lose it.", "quote_zh": "150朵花才裝滿這一小瓶，一道菜就能把它花光。", "est": 950, "price": 1400, "tier": "emerging", "wing": "food", "img": "img/saffron-by-the-gram.jpg"}, {"id": "aged-puerh-tea-cake", "lot": 52, "title_en": "Aged Pu-erh Cake (A Retirement Plan You Can Drink)", "title_zh": "陳年普洱茶餅（一份可以喝的退休金）", "artist": "The Fermentation Ministry", "medium_en": "357g compressed pu-erh cake, 30-year cellar aging, bamboo wrapper, appreciating asset", "medium_zh": "357克壓製普洱茶餅、窖藏30年、竹葉包裝、持續增值中的資產", "quote_en": "Drink slowly. It's worth more than your car by the gram.", "quote_zh": "請慢慢喝。它論克的價值比你的車還高。", "est": 2400, "price": 3600, "tier": "emerging", "wing": "food", "img": "img/aged-puerh-tea-cake.jpg"}, {"id": "iberico-bellota-leg", "lot": 53, "title_en": "Jamón Ibérico de Bellota (A Whole Leg Of Commitment)", "title_zh": "伊比利橡實火腿（一整隻腿的決心）", "artist": "Ibérico Study Group", "medium_en": "Whole acorn-fed Ibérico ham leg, hand-carving stand, 36-month cure", "medium_zh": "整隻橡實飼養伊比利火腿、手工切割架、36個月熟成", "quote_en": "The pig ate better than most people. So will you, briefly.", "quote_zh": "這頭豬吃得比大多數人都好。你也將如此，只是短暫。", "est": 3300, "price": 4800, "tier": "emerging", "wing": "food", "img": "img/iberico-bellota-leg.jpg"}, {"id": "fresh-matsutake-prime-grade", "lot": 54, "title_en": "Matsutake, Prime Grade (Mushrooms With A Publicist)", "title_zh": "頂級松茸（有公關團隊的菇）", "artist": "Pinewood Foraging Society", "medium_en": "Grade-A fresh matsutake, cedar box, individually wrapped in rice paper", "medium_zh": "特A級新鮮松茸、檜木盒、逐支米紙包裝", "quote_en": "Grown wild. Priced domesticated.", "quote_zh": "野生長成，價格卻乖巧不起來。", "est": 1450, "price": 2100, "tier": "emerging", "wing": "food", "img": "img/fresh-matsutake-prime-grade.jpg"}, {"id": "hifi-audiophile-system", "lot": 55, "title_en": "The Reference Listening System (Two Speakers, One Amplifier, Zero Compromises)", "title_zh": "旗艦聆聽系統（兩支喇叭、一台擴大機、零妥協）", "artist": "The Bitrate Ministry", "medium_en": "Hand-built floor-standing speakers, Class-A monoblock amplifiers, oxygen-free copper cabling, a room specifically tuned for this purpose", "medium_zh": "手工落地喇叭、A類單聲道後級擴大機、無氧銅訊號線、一整間為此調校的聆聽室", "quote_en": "You will hear the recording engineer's third cup of coffee.", "quote_zh": "您將聽見錄音師喝下的第三杯咖啡。", "est": 61000, "price": 78000, "tier": "priceless", "wing": "tech", "img": "img/hifi-audiophile-system.jpg"}, {"id": "8k-flagship-television", "lot": 56, "title_en": "98-Inch 8K Display (Technically A Television, Spiritually A Skylight)", "title_zh": "98吋8K顯示器（名為電視，實為天窗）", "artist": "Lumen Array Works", "medium_en": "98-inch 8K micro-LED panel, mini-LED backlight array, wall-mount bracket rated for structural concern", "medium_zh": "98吋8K Micro-LED面板、Mini-LED背光陣列、承重堪憂的壁掛架", "quote_en": "You will not watch television on this. You will experience the concept of resolution.", "quote_zh": "您不是在看電視，您是在體驗『解析度』這個概念本身。", "est": 49500, "price": 64000, "tier": "priceless", "wing": "tech", "img": "img/8k-flagship-television.jpg"}, {"id": "full-frame-super-telephoto-bundle", "lot": 57, "title_en": "Full-Frame Body + 600mm Super-Telephoto (For Photographing Things You Could Just Walk Closer To)", "title_zh": "全片幅機身＋600mm超望遠鏡頭（用來拍你其實可以走近一點的東西）", "artist": "Nordwood Optics Guild", "medium_en": "Full-frame mirrorless body, 600mm f/4 super-telephoto lens, carbon fiber tripod, a bird that has no idea any of this happened", "medium_zh": "全片幅無反機身、600mm f/4超望遠鏡頭、碳纖維腳架、一隻完全不知情的鳥", "quote_en": "Captures detail no human eye can see, and no human wallet can recover from.", "quote_zh": "捕捉肉眼看不見的細節，也捕捉錢包回不去的現實。", "est": 41000, "price": 52000, "tier": "priceless", "wing": "tech", "img": "img/full-frame-super-telephoto-bundle.jpg"}, {"id": "vr-cinema-rig", "lot": 58, "title_en": "The Full-Immersion VR Rig (Headset, Haptic Suit, Omnidirectional Treadmill)", "title_zh": "全沉浸VR套裝（頭顯、觸覺背心、全向跑步機）", "artist": "Haptic & Halo Labs", "medium_en": "4K-per-eye headset, full-body haptic suit, omnidirectional treadmill, a living room now entirely dedicated to this", "medium_zh": "單眼4K頭顯、全身觸覺背心、全向跑步機、一整個從此被佔用的客廳", "quote_en": "Reality is optional. The monthly software subscription is not.", "quote_zh": "現實是選配，月費訂閱制才是標配。", "est": 18200, "price": 24000, "tier": "blue-chip", "wing": "tech", "img": "img/vr-cinema-rig.jpg"}, {"id": "cinema-drone-rig", "lot": 59, "title_en": "Cinema Drone (Gimbal Stabilized, Neighbor-Alarming)", "title_zh": "電影級空拍機（雲台穩定、鄰居警戒等級）", "artist": "The Render Farm Collective", "medium_en": "8K cinema camera drone, triple-axis gimbal, six rotors, a permit you probably do not have", "medium_zh": "8K電影級空拍機、三軸雲台、六軸旋翼、一張您大概沒申請的飛行許可", "quote_en": "Captures cinematic aerial footage of your neighborhood's collective concern.", "quote_zh": "完美捕捉您整個社區的集體不安，以電影級運鏡呈現。", "est": 16400, "price": 21000, "tier": "blue-chip", "wing": "tech", "img": "img/cinema-drone-rig.jpg"}, {"id": "laser-home-theater-projector", "lot": 60, "title_en": "4K Laser Home Theater Projector (Turns Your Living Room Into A Zoning Violation)", "title_zh": "4K雷射家庭劇院投影機（把客廳變成違建等級的存在）", "artist": "The Framerate Society", "medium_en": "4K tri-laser projector, 3000 ANSI lumens, 150-inch acoustic-transparent screen, a mortgage on your ceiling", "medium_zh": "4K三色雷射投影機、3000流明、150吋聲透幕、天花板的隱形房貸", "quote_en": "Cinema-grade contrast, delivered directly to whichever wall regrets it least.", "quote_zh": "影院級對比度，直接投射到最不會後悔的那面牆上。", "est": 15000, "price": 19500, "tier": "blue-chip", "wing": "tech", "img": "img/laser-home-theater-projector.jpg"}, {"id": "maxed-gaming-laptop", "lot": 61, "title_en": "The Fully-Loaded Gaming Laptop (Every Option Checked, Every Fan Screaming)", "title_zh": "全選配電競筆電（每個選項都打勾、每顆風扇都在尖叫）", "artist": "Thermal Throttle House", "medium_en": "Flagship mobile GPU, 240Hz OLED panel, liquid metal cooling, a battery life measured in minutes", "medium_zh": "旗艦行動顯卡、240Hz OLED面板、液態金屬散熱、以分鐘計算的電池續航", "quote_en": "Portable in the sense that it technically has a handle.", "quote_zh": "所謂『可攜式』，是指它技術上確實有個把手。", "est": 14600, "price": 18800, "tier": "blue-chip", "wing": "tech", "img": "img/maxed-gaming-laptop.jpg"}, {"id": "flagship-console-limited-edition", "lot": 62, "title_en": "Console, Limited Edition (Same Games, Different Ego)", "title_zh": "限量版遊戲主機（遊戲一樣，面子不一樣）", "artist": "The Overclock Guild", "medium_en": "Numbered limited-edition console, custom faceplate, a collector's box you will never open", "medium_zh": "編號限定主機、客製面板、一個你永遠捨不得拆封的收藏盒", "quote_en": "It plays the exact same games as the $500 version. That is not the point.", "quote_zh": "它跟499美元版玩的遊戲完全一樣。但那不是重點。", "est": 13900, "price": 18200, "tier": "blue-chip", "wing": "tech", "img": "img/flagship-console-limited-edition.jpg"}, {"id": "flagship-smartphone-max", "lot": 63, "title_en": "Flagship Smartphone, Maximum Storage (You Will Use 40GB Of It)", "title_zh": "旗艦手機頂規版（你實際只會用到40GB）", "artist": "Pixel Density Bureau", "medium_en": "2TB internal storage, titanium frame, a camera system that photographs better than you can compose", "medium_zh": "2TB內建儲存、鈦金屬邊框、比你構圖能力還強的相機系統", "quote_en": "Ships with more storage than most people's entire digital life requires.", "quote_zh": "出廠儲存空間，比大多數人一輩子的數位人生還多。", "est": 6300, "price": 8200, "tier": "acclaimed", "wing": "tech", "img": "img/flagship-smartphone-max.jpg"}, {"id": "foldable-flagship-phone", "lot": 64, "title_en": "The Foldable Flagship (A Crease You Will Learn To Love)", "title_zh": "旗艦折疊機（一道你會慢慢愛上的摺痕）", "artist": "Hinge & Halo Works", "medium_en": "Foldable OLED panel, titanium hinge rated for 400,000 folds, a screen protector you will apply incorrectly", "medium_zh": "可折疊OLED面板、鈦金屬鉸鏈、標榜40萬次耐折、一張你一定貼歪的保護貼", "quote_en": "Folds in half. Your resale value folds with it.", "quote_zh": "可以對折，轉賣價值也跟著一起對折。", "est": 7400, "price": 9600, "tier": "acclaimed", "wing": "tech", "img": "img/foldable-flagship-phone.jpg"}, {"id": "flagship-gpu", "lot": 65, "title_en": "The Flagship Graphics Card (Renders Frames, Requires Its Own Power Grid)", "title_zh": "旗艦顯卡（渲染畫面，自備獨立電網等級用電量）", "artist": "The Refresh Rate Collective", "medium_en": "32GB VRAM, triple-slot cooling, a power draw that dims the hallway lights", "medium_zh": "32GB顯示記憶體、三槽散熱、開機會讓走廊燈變暗的耗電量", "quote_en": "Built for 8K gaming. Also built to justify upgrading your entire electrical panel.", "quote_zh": "為8K遊戲而生，也順便讓你有理由把家裡電箱整組換新。", "est": 9600, "price": 12400, "tier": "acclaimed", "wing": "tech", "img": "img/flagship-gpu.jpg"}, {"id": "8tb-nvme-ssd", "lot": 66, "title_en": "8TB NVMe SSD (Enough Space To Never Delete Anything Again)", "title_zh": "8TB NVMe固態硬碟（大到讓你從此不用刪檔案）", "artist": "Bandwidth Baron Workshop", "medium_en": "8TB PCIe Gen5 NVMe drive, integrated heatsink, read speeds faster than your decision-making", "medium_zh": "8TB PCIe Gen5 NVMe硬碟、內建散熱片、讀取速度比你的決策速度還快", "quote_en": "You will fill it within a year. You will not know with what.", "quote_zh": "一年內就會被你塞滿，連你自己都說不清塞了什麼。", "est": 5100, "price": 6800, "tier": "acclaimed", "wing": "tech", "img": "img/8tb-nvme-ssd.jpg"}, {"id": "ultrawide-curved-oled-monitor", "lot": 67, "title_en": "49-Inch Curved OLED Monitor (Peripheral Vision Now Mandatory)", "title_zh": "49吋曲面OLED螢幕（周邊視野從此變成必需品）", "artist": "Curveline Display Guild", "medium_en": "49-inch curved OLED panel, 240Hz refresh, a desk you will need to buy separately to fit it", "medium_zh": "49吋曲面OLED面板、240Hz更新率、需要另外買一張桌子才裝得下", "quote_en": "One monitor. Two windows open. Still not enough.", "quote_zh": "一台螢幕，開兩個視窗，還是覺得不夠用。", "est": 5700, "price": 7400, "tier": "acclaimed", "wing": "tech", "img": "img/ultrawide-curved-oled-monitor.jpg"}, {"id": "ram-kit-128gb-ddr5", "lot": 68, "title_en": "128GB DDR5 Memory Kit (For Never Closing A Tab Again)", "title_zh": "128GB DDR5記憶體套裝（讓你從此不用關分頁）", "artist": "Copper Coil Atelier", "medium_en": "128GB DDR5 quad-channel kit, RGB heat spreaders, the confidence of 300 open browser tabs", "medium_zh": "128GB DDR5四通道套條、RGB散熱片、支撐300個分頁的底氣", "quote_en": "You do not need this much memory. You will buy it anyway.", "quote_zh": "你其實不需要這麼多記憶體，但你還是會買。", "est": 2050, "price": 2800, "tier": "emerging", "wing": "tech", "img": "img/ram-kit-128gb-ddr5.jpg"}, {"id": "artisan-mechanical-keyboard", "lot": 69, "title_en": "The Artisan Mechanical Keyboard (Hand-Lubed Switches, Unbearable Smugness)", "title_zh": "手工客製機械鍵盤（手工潤滑軸體、難以忍受的優越感）", "artist": "The Backlight Consortium", "medium_en": "Hot-swappable hand-lubed switches, CNC-milled aluminum case, a typing sound your coworkers will silently resent", "medium_zh": "熱插拔手工潤滑軸體、CNC鋁合金外殼、同事會默默記恨的打字聲", "quote_en": "Every keystroke sounds like a decision you stand by.", "quote_zh": "每一次敲擊，都像是你堅定不移的宣言。", "est": 2300, "price": 3200, "tier": "emerging", "wing": "tech", "img": "img/artisan-mechanical-keyboard.jpg"}, {"id": "flagship-smartwatch", "lot": 70, "title_en": "The Flagship Smartwatch (Tracks Everything, Judges Silently)", "title_zh": "旗艦智慧手錶（什麼都追蹤，默默地評判你）", "artist": "The Cadence Instrument Co.", "medium_en": "Titanium case, dual-frequency GPS, a sleep score that will disappoint you every morning", "medium_zh": "鈦金屬錶殼、雙頻GPS、每天早上都讓你失望的睡眠分數", "quote_en": "It knows your heart rate. It will not comment on your life choices. Yet.", "quote_zh": "它知道你的心率，暫時還不對你的人生選擇發表意見。", "est": 1900, "price": 2600, "tier": "emerging", "wing": "tech", "img": "img/flagship-smartwatch.jpg"}, {"id": "robot-vacuum-flagship", "lot": 71, "title_en": "The Flagship Robot Vacuum (Self-Emptying, Self-Righteous)", "title_zh": "旗艦掃地機器人（自動集塵，自帶優越感）", "artist": "The Autonomy Workshop", "medium_en": "LiDAR mapping, self-emptying base, mop-and-vacuum combo, a personality it was not supposed to develop", "medium_zh": "LiDAR測繪、自動集塵基座、掃拖二合一、一個原本不該養成的個性", "quote_en": "Maps your entire home. Judges your entire home.", "quote_zh": "掃描你家每個角落，也順便評論你家每個角落。", "est": 2700, "price": 3600, "tier": "emerging", "wing": "tech", "img": "img/robot-vacuum-flagship.jpg"}, {"id": "flagship-action-camera", "lot": 72, "title_en": "The Flagship Action Camera (8K Footage Of Your One Attempt)", "title_zh": "旗艦運動相機（用8K畫質記錄你唯一的一次嘗試）", "artist": "The Kinetic Frame Society", "medium_en": "8K60 sensor, ten-stop stabilization, waterproof to depths you will never personally visit", "medium_zh": "8K60畫質感光元件、十級防手震、防水深度遠超你這輩子會去的地方", "quote_en": "Captures every angle of the moment you almost didn't survive.", "quote_zh": "完整記錄你那次差點沒撐過去的瞬間，每個角度都不放過。", "est": 1350, "price": 1900, "tier": "emerging", "wing": "tech", "img": "img/flagship-action-camera.jpg"}, {"id": "cheeseburger-one-bite-missing", "lot": 73, "title_en": "The Billionaire's Last Bite (Cheeseburger, One Bite Missing, Flying Metal Suit Not Included)", "title_zh": "億萬富翁的最後一口（起司漢堡，缺一口，飛行金屬戰甲不附贈）", "artist": "The Provenance & Relics Authority", "medium_en": "Half-eaten cheeseburger, notarized bite-mark authentication, museum glass case", "medium_zh": "吃了一半的起司漢堡、公證咬痕鑑定書、博物館玻璃展示罩", "quote_en": "Bitten by a man who once flew away from his own board meeting. The bite mark has been appraised separately.", "quote_zh": "出自一位曾直接從董事會議上飛走的男人之口，這口咬痕已獨立鑑定估價。", "est": 2200000, "price": 2800000, "tier": "blue-chip", "wing": "food", "img": "img/cheeseburger-one-bite-missing.jpg"}, {"id": "half-drunk-diet-cola-gold-straw", "lot": 74, "title_en": "Half-Finished (Diet Cola, Gold Straw, One Unnamed Former Head Of State)", "title_zh": "喝到一半（健怡可樂、金色吸管、某位不具名的前元首）", "artist": "The Provenance & Relics Authority", "medium_en": "Half-consumed diet cola, 24K gold-plated straw, sealed chain-of-custody documentation", "medium_zh": "喝了一半的健怡可樂、24K鍍金吸管、密封監管鏈證明文件", "quote_en": "History will remember the policy. This lot remembers the fizz.", "quote_zh": "歷史記得他的政策，這件拍品只記得氣泡還剩多少。", "est": 1500000, "price": 1900000, "tier": "blue-chip", "wing": "food", "img": "img/half-drunk-diet-cola-gold-straw.jpg"}, {"id": "stray-takeaway-latte-medieval-table", "lot": 75, "title_en": "The Cup That Shouldn't Have Been There (Takeaway Latte, Medieval Banquet Table, Continuity Error Included)", "title_zh": "不該出現在那裡的杯子（外帶拿鐵、中世紀宴會桌、穿幫瑕疵完整保留）", "artist": "The Provenance & Relics Authority", "medium_en": "Paper takeaway latte cup, weathered wooden banquet table fragment, one very famous production oversight", "medium_zh": "外帶紙拿鐵杯、風化木製宴會桌殘片、一次極其著名的拍攝疏忽", "quote_en": "The kingdom fell. The latte, somehow, survived every edit.", "quote_zh": "王國覆滅了，這杯拿鐵卻在每一次補救剪輯中都活了下來。", "est": 3600000, "price": 4200000, "tier": "priceless", "wing": "food", "img": "img/stray-takeaway-latte-medieval-table.jpg"}, {"id": "chewed-gum-pop-icon-2000s", "lot": 76, "title_en": "Chewed (Bubblegum, One 2000s Pop Icon, Previously Sold On The Internet For Less)", "title_zh": "嚼過的（泡泡糖、一位2000年代流行天后、曾經在網路上賣得更便宜）", "artist": "The Provenance & Relics Authority", "medium_en": "Single piece of chewed bubblegum, glass display dome, velvet pedestal, notarized celebrity DNA disclaimer", "medium_zh": "一顆嚼過的泡泡糖、玻璃展示圓罩、絲絨底座、公證的名人DNA免責聲明", "quote_en": "Previously listed on an online auction site for $14,000. We have added a plinth and multiplied accordingly.", "quote_zh": "先前曾在網路拍賣網站以1.4萬美元售出，我們只是加了個底座，價格就翻了好幾番。", "est": 620000, "price": 850000, "tier": "blue-chip", "wing": "food", "img": "img/chewed-gum-pop-icon-2000s.jpg"}, {"id": "eternal-dollar-fifty-hot-dog-combo", "lot": 77, "title_en": "The Only Thing That Never Goes Up (Hot Dog & Soda Combo, $1.50, Forever)", "title_zh": "全宇宙唯一不漲價的東西（熱狗加汽水套餐，1.50美元，永遠）", "artist": "The Provenance & Relics Authority", "medium_en": "Quarter-pound hot dog, 30oz fountain soda, warehouse food-court tray, three decades of the same sticker price", "medium_zh": "四分之一磅熱狗、30盎司大杯汽水、量販店美食街餐盤、三十年沒變過的價格貼紙", "quote_en": "Inflation has touched everything else on this earth. It has never touched this.", "quote_zh": "通貨膨脹碰過地球上的一切，唯獨沒碰過它。", "est": 720000, "price": 980000, "tier": "blue-chip", "wing": "food", "img": "img/eternal-dollar-fifty-hot-dog-combo.jpg"}, {"id": "lot-1-banana-peel", "lot": 78, "title_en": "The Peel (What Remains After Lot 1, Same Artist, Same Question)", "title_zh": "那片皮（Lot 1 之後的殘留物，同一位藝術家，同一個提問）", "artist": "Jort Vandelay", "medium_en": "Banana peel, velvet cushion, the unresolved question of what if up", "medium_zh": "香蕉皮、絲絨軟墊、尚未解答的「如果往上呢」", "quote_en": "If the banana asked 'what if up,' the peel asks the only fair follow-up: 'what if down.'", "quote_zh": "如果那根香蕉問的是「如果往上呢」，這片皮要問的，是唯一公平的下一句：「那如果往下呢？」", "est": 2900000, "price": 3400000, "tier": "priceless", "wing": "food", "img": "img/lot-1-banana-peel.jpg"}];
 const SPONSOR_BANNER = "img/sponsor_banner.png";
+
+// ── GoatCounter 真實流量統計（B 系統）──────────────────────
+// site code 檔頂常數：Pizza 註冊時用同名；若被占用改名後只改這一行
+const GC_SITE = "gamegen-christebys";
+const GC_HOST = "gamegen-diy.github.io";   // 只在正式網域送數；localhost/file:// 不送（免測試灌水）
+function gcEnabled(host){
+  try{ return (host || location.hostname) === GC_HOST; }catch(e){ return false; }
+}
+// 計數 script 只在正式網域注入（本機連 script 都不載，pageview 不會送）
+(function(){
+  try{
+    if (!gcEnabled()) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://" + GC_SITE + ".goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }catch(e){}
+})();
+// 玩法漏斗事件：bid-start / won / lost / checkout / mascot-found / achievement
+// 每種事件每次瀏覽階段只送一次（sessionStorage 去重）；script 被擋時靜默略過、遊戲照常
+function gcEvent(name){
+  try{
+    if (!gcEnabled()) return;
+    if (!(window.goatcounter && typeof window.goatcounter.count === "function")) return;
+    const k = LS("gc_" + name);
+    if (sessionStorage.getItem(k)) return;
+    window.goatcounter.count({ path: name, title: name, event: true });
+    sessionStorage.setItem(k, "1");
+  }catch(e){}
+}
 
 const RANKS = [
   { min:0,        en:"Window Shopper",     zh:"櫥窗觀光客" },
@@ -478,7 +581,25 @@ const I18N = {
       "A masterpiece slips away. The other bidder sends their regards.",
       "Hesitation, sir, is the most expensive thing in this room."
     ],
-    rival_names:["Anonymous Phone Bidder","A Gentleman in the Back Row","A Lady in the Front Row"]
+    rival_names:["Anonymous Phone Bidder","A Gentleman in the Back Row","A Lady in the Front Row"],
+    mascot_hint_badge:"🔍 Cloudy is hiding",
+    mascot_found_badge:(n)=>`✅ Found today (${n}-day streak)`,
+    mascot_hint_toast:(w)=>`Cloudy is hiding in a lot somewhere in ${w}…`,
+    mascot_found_h:"Found it! Cloudy was hiding here today",
+    mascot_cap:"Marketing budget secured",
+    mascot_streak_line:(n)=>`Found streak: <b>${n}</b> day${n>1?"s":""} in a row`,
+    mascot_close:"Back to the auction",
+    mascot_butler:"Magnificent eye. You have found Cloudy. The marketing department is ecstatic.",
+    sub_coll:"🖼️ Collection", sub_ach:"🏆 Achievements",
+    ach_h:"Achievement Wall",
+    ach_unlock_toast:(n)=>`🏆 Achievement unlocked — ${n}`,
+    crowd_lobby:(n)=>`LIVE · ${n} collectors in the house`,
+    crowd_watch:(n)=>`👀 ${n} watching this lot right now`,
+    crowd_bid:(n)=>`🔥 ${n} bidding in this room`,
+    crowd_cities:["Zurich","Geneva","Singapore","Dubai","Monaco","London","New York","Tokyo","Seoul","Vienna"],
+    amb_won:(city,lot)=>`A collector in ${city} just won Lot ${lot}`,
+    amb_new:"A new collector has just entered the house",
+    amb_pass:(lot)=>`Lot ${lot} just went unsold`
   },
   zh:{
     hdr_tag:"給懂得緩緩點頭的人。",
@@ -526,7 +647,25 @@ const I18N = {
       "一件傑作飛了。對方買家向您致意。",
       "先生，猶豫是這個房間裡最昂貴的東西。"
     ],
-    rival_names:["神秘電話買家","後排紳士","前排的女士"]
+    rival_names:["神秘電話買家","後排紳士","前排的女士"],
+    mascot_hint_badge:"🔍 雲寶躲起來了",
+    mascot_found_badge:(n)=>`✅ 今日已找到（連續 ${n} 天）`,
+    mascot_hint_toast:(w)=>`雲寶躲在「${w}」的某件拍品裡⋯`,
+    mascot_found_h:"找到了！雲寶今天躲在這裡",
+    mascot_cap:"行銷費入帳",
+    mascot_streak_line:(n)=>`連續找到：<b>${n}</b> 天`,
+    mascot_close:"回拍賣會",
+    mascot_butler:"好眼力，您找到雲寶了，行銷部門欣喜若狂。",
+    sub_coll:"🖼️ 收藏", sub_ach:"🏆 成就牆",
+    ach_h:"成就牆",
+    ach_unlock_toast:(n)=>`🏆 成就解鎖——${n}`,
+    crowd_lobby:(n)=>`LIVE · ${n} 位藏家在場`,
+    crowd_watch:(n)=>`👀 ${n} 人正在看這件`,
+    crowd_bid:(n)=>`🔥 ${n} 人正在競標`,
+    crowd_cities:["蘇黎世","日內瓦","新加坡","杜拜","摩納哥","倫敦","紐約","東京","首爾","維也納"],
+    amb_won:(city,lot)=>`${city}的藏家剛得標 Lot ${lot}`,
+    amb_new:"一位新藏家進場了",
+    amb_pass:(lot)=>`Lot ${lot} 剛流拍`
   }
 };
 
@@ -736,6 +875,7 @@ function speakButler(customText){
     const v = voices.find(v=>/en-GB/i.test(v.lang)) || voices.find(v=>/^en/i.test(v.lang));
     if (v) u.voice = v;
   }
+  u.onend = ()=>achieveBump("butler");   // 成就 hook：真的聽完一句旁白（開聲音）才算
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
@@ -850,11 +990,13 @@ function productCardHtml(p){
       <span class="bidbadge">${T().bid_live}</span>
       ${owned.has(p.id) ? '<span class="owned-tick">✓</span>' : ""}
       <img src="${p.img}" alt="${p["title_"+lang] || p.title_en}" data-open="${p.id}" loading="lazy" decoding="async">
+      ${(!mascotFoundToday() && mascotTarget().p.id === p.id) ? mascotHtml(mascotTarget().corner) : ""}
       <div class="body">
         <h3 data-open="${p.id}">${p["title_"+lang] || p.title_en}</h3>
         <div class="tag">${p.artist} · ${p["medium_"+lang] || p.medium_en}</div>
         <div class="price-row"><span class="was">Est. ${fmt(p.est)}</span><span class="now">${fmt(effPrice(p))}</span></div>
         <div class="bid-status"></div>
+        <div class="bid-crowd"></div>
         <button class="add" data-add="${p.id}">${T().d_add}</button>
       </div>
     </div>`;
@@ -909,6 +1051,7 @@ function renderColl(){
 function renderHdr(){
   $("hdrSaved").textContent = fmt(saved);
   $("hdrRank").textContent = rankLabel(rankIndex(saved));
+  renderMascotChip();
   const n = Object.values(cart).reduce((a,b)=>a+b,0);
   $("cartBadge").style.display = n ? "flex" : "none";
   $("cartBadge").textContent = n;
@@ -995,6 +1138,7 @@ function cancelBidWar(){
   clearBidTimers();
   const id = bidState.id;
   bidState = null;
+  crowdBid("end");   // 假人氣 hook：戰局取消，同場人數消失
   clearBidUI(id);
   pendingSpeech = null;   // 戰局收掉，掛起待唸的競標語音一併作廢
   clearTimeout(pendingTimer);
@@ -1022,6 +1166,7 @@ function placeBid(id, btn){
     voices: null   // 開口時由 bidVoice() 快照，同一場內角色聲音固定
   };
   bidEls(id).cards.forEach(c=>c && c.classList.add("bidding"));
+  crowdBid("start");   // 假人氣 hook：競標同場人數起值（純顯示，不動戰局）
   playerBid();
 }
 function playerBid(){
@@ -1034,6 +1179,9 @@ function playerBid(){
   st.leader = "player";
   updateBidPrice(from, st.price);
   sfxBid(st.round);
+  achieveBump("tap");   // 成就 hook：單場舉牌計數（不動戰局邏輯）
+  gcEvent("bid-start"); // 流量事件：第一次舉牌（session 去重，之後的舉牌不重送）
+  crowdBid("tap");      // 假人氣 hook：舉牌後 1~3 秒有人被刺激加入
   speakAuctioneer(pick(AUCTIONEER_LINES.player).replace("{price}", fmt(st.price)));
   setBidStatus(T().bid_you(fmt(st.price)));
   if (st.rivalLeft > 0){
@@ -1066,6 +1214,7 @@ function rivalExitThenCountdown(){
   const st = bidState; if (!st) return;
   if (!st.rivalGone){
     st.rivalGone = true;
+    crowdBid("rivalExit");   // 假人氣 hook：對手退場、圍觀競標者遞減
     const name = T().rival_names[st.rival];
     st.timers.push(setTimeout(()=>{ setBidStatus(T().bid_rival_exit(name)); sfxTick(); }, 700));
     st.timers.push(setTimeout(startCountdown, 1700));
@@ -1101,6 +1250,7 @@ function endBidWar(){
   const st = bidState;
   bidState = null;
   if (!st) return;
+  crowdBid("end");   // 假人氣 hook：戰局結束，同場人數消失（環境 toast 靜默 5 秒起點）
   // 注意：這裡「不要」清 pendingSpeech——soldToPlayer/soldToRival 是先喊 Sold 才進來，
   // voices 未載入時那句正掛在 pendingSpeech，清了會吞掉 Sold。掛起句本身是單一格＋1.2s 逾時，
   // 最多晚 1.2 秒唸出、不會堆積，強制中斷路徑（cancelBidWar）才需要作廢。
@@ -1122,6 +1272,8 @@ function soldToPlayer(){
   cart[id] = (cart[id]||0) + 1;   // 沿用現有 cart 流程
   renderHdr();
   toast(T().bid_won(fmt(price)));
+  achieveBump("win", price);   // 成就 hook（不動戰局邏輯）
+  gcEvent("won");              // 流量事件：得標（session 去重）
   endBidWar();
 }
 function soldToRival(){
@@ -1142,6 +1294,8 @@ function soldToRival(){
   delete hammerPrices[id];
   persist();
   bidEls(id).nows.forEach(el=>animateNumber(el, st.price, p.price, 700));
+  achieveBump("lose");   // 成就 hook（不動戰局邏輯）
+  gcEvent("lost");       // 流量事件：被搶走（session 去重）
   endBidWar();
 }
 
@@ -1158,11 +1312,23 @@ function openDetail(id){
   // 戰局進行中開詳情頁：顯示當前競標價並接上狀態樣式
   const inWar = bidState && bidState.id === id;
   $("dNow").textContent = fmt(inWar ? bidState.price : effPrice(p));
+  // 吉祥物：今天藏在這件且還沒被找到 → 詳情頁同樣探頭
+  const mt = mascotFoundToday() ? null : mascotTarget();
+  if (mt && mt.p.id === id){
+    $("dMz").className = "mz c" + mt.corner;
+    $("dMascot").src = MASCOT_IMG;
+    $("dMz").style.display = "";
+  } else {
+    $("dMz").style.display = "none";
+  }
   const dc = document.querySelector("#detail .dcard");
   dc.classList.toggle("bidding", !!inWar);
   const ds = $("dBidStatus");
   if (!inWar){ ds.classList.remove("show","going"); ds.innerHTML = ""; }
   $("detail").classList.add("open");
+  crowdWatchStart(p);   // 假人氣 hook：單件圍觀人數（純顯示）
+  $("dBidCrowd").classList.remove("show"); $("dBidCrowd").textContent = "";   // 清上一件殘留
+  crowdBidRender();     // 這件正在戰局中 → 詳情頁同步顯示同場競標人數
 }
 
 // ── rank table modal ─────────────────────────────────────
@@ -1222,10 +1388,13 @@ function finishOrder(items, amount){
   animateNumber($("hdrSaved"), prevSaved, saved, 500);
   sfxFanfare();
   if (rankedUp){ sfxRankUp(); toast(T().rankup_toast(rankLabel(newRank))); }
+  achieveBump("order");   // 成就 hook：結帳後重判收藏/等級/省下金額
+  gcEvent("checkout");    // 流量事件：結帳（session 去重）
   setTimeout(speakButler, 800);
 }
-function confetti(){
-  const box = $("result"), glyphs = ["💰","🔨","💎","🖼️","👑","💸"];
+function confetti(box){
+  box = box || $("result");
+  const glyphs = ["💰","🔨","💎","🖼️","👑","💸"];
   for(let i=0;i<28;i++){
     const s = document.createElement("span");
     s.className = "confetti";
@@ -1236,6 +1405,237 @@ function confetti(){
     box.appendChild(s);
     setTimeout(()=>s.remove(), 4000);
   }
+}
+
+// ── mascot hide & seek（雲寶每日捉迷藏）──────────────────
+const MASCOT_IMG = "data:image/png;base64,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";
+const MASCOT_REWARD = 88888;
+// 當地日期字串 YYYY-MM-DD；測試可用 localStorage christebys_mascot_mock 蓋掉
+function mascotDateStr(){
+  const mock = localStorage.getItem(LS("mascot_mock"));
+  if (mock) return mock;
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function mascotHash(s){
+  let h = 0;
+  for (let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+// 同一天全世界藏同一件；探頭角落也用同日 seed（4 選 1）
+function mascotTarget(){
+  const d = mascotDateStr();
+  // 角落用第二個 hash（日期加鹽），避免連續日期只動低位、角落幾乎不變
+  return { p: PRODUCTS[mascotHash(d) % PRODUCTS.length], corner: mascotHash(d + "#corner") % 4 };
+}
+function mascotFoundToday(){
+  return localStorage.getItem(LS("mascot_found_" + mascotDateStr())) === "1";
+}
+function mascotStreak(){
+  return parseInt(localStorage.getItem(LS("mascot_streak")) || "0");
+}
+function mascotHtml(corner){
+  return `<div class="mz c${corner}"><img class="mascot" src="${MASCOT_IMG}" alt="Cloudy"></div>`;
+}
+function renderMascotChip(){
+  const c = $("mascotChip");
+  c.textContent = mascotFoundToday()
+    ? T().mascot_found_badge(mascotStreak())
+    : T().mascot_hint_badge;
+  c.style.display = "flex";
+}
+function mascotFound(){
+  if (mascotFoundToday()) return;
+  const today = mascotDateStr();
+  // streak：昨天也找到 → +1，否則從 1 起算
+  const y = new Date(today + "T12:00:00"); y.setDate(y.getDate() - 1);
+  const yStr = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+  const streak = localStorage.getItem(LS("mascot_found_" + yStr)) === "1" ? mascotStreak() + 1 : 1;
+  localStorage.setItem(LS("mascot_found_" + today), "1");
+  localStorage.setItem(LS("mascot_streak"), String(streak));
+  // 獎勵：行銷費 +$88,888 進累計省下金額（複用 saved 機制）
+  const prevSaved = saved;
+  saved += MASCOT_REWARD;
+  persist();
+  // 揮手 2 秒後消失，當天不再出現（詳情頁那格只藏不移除，供隔日重用）
+  document.querySelectorAll(".mascot").forEach(m=>m.classList.add("wave"));
+  setTimeout(()=>{
+    document.querySelectorAll(".mz").forEach(z=>{
+      if (z.id === "dMz") z.style.display = "none";
+      else z.remove();
+    });
+  }, 2000);
+  sfxFanfare();
+  $("mReward").textContent = fmt(0);
+  $("mStreak").innerHTML = T().mascot_streak_line(streak);
+  $("mascotPop").classList.add("open");
+  confetti($("mascotPop"));
+  animateNumber($("mReward"), 0, MASCOT_REWARD, 1000);
+  renderHdr();
+  animateNumber($("hdrSaved"), prevSaved, saved, 800);
+  setTimeout(()=>speakButler(T().mascot_butler), 900);
+  achieveBump("mascot");     // 成就 hook（不動捉迷藏邏輯）
+  gcEvent("mascot-found");   // 流量事件：找到雲寶（session 去重）
+}
+
+// ── achievement wall（成就牆）────────────────────────────
+// 既有功能只掛一行 hook：soldToPlayer/soldToRival/playerBid/mascotFound/finishOrder/speakButler/館別切換
+const ACH_LIST = [
+  // 入門
+  { key:"first_hammer", icon:"🔨", chk:c=>c.wins>=1,
+    en:{n:"First Hammer",d:"Your first lot — going, going, gone, to you."},
+    zh:{n:"頭槌落定",d:"第一件拍品落槌歸你。歡迎入行。"} },
+  { key:"grand_tour", icon:"🗺️", chk:c=>c.wings.length>=3,
+    en:{n:"The Grand Tour",d:"Browsed all three wings, nodding slowly throughout."},
+    zh:{n:"三館巡禮",d:"逛遍三大展館，全程緩緩點頭。"} },
+  { key:"butler_ear", icon:"🎩", chk:c=>c.butler>=1,
+    en:{n:"The Butler's Confidant",d:"Heard the butler's remark to the very last word."},
+    zh:{n:"管家的知音",d:"開著聲音，聽完管家的一句旁白。"} },
+  // 競標系
+  { key:"paddle_storm", icon:"✋", chk:c=>c.maxTaps>=5,
+    en:{n:"Paddle Storm",d:"Raised the paddle 5 times in a single bid war."},
+    zh:{n:"舉牌旋風",d:"單場競標戰連舉 5 次牌，手都熱了。"} },
+  { key:"hard_luck", icon:"🥀", chk:c=>c.losses>=1,
+    en:{n:"Hard Luck, Sir",d:"Lost a lot. The other party sends their regards."},
+    zh:{n:"敗部初體驗",d:"第一次被搶走拍品。對方買家向您致意。"} },
+  { key:"underbidder", icon:"😤", chk:c=>c.losses>=5,
+    en:{n:"The Underbidder",d:"Outbid 5 times. The parking garage keeps a seat for you."},
+    zh:{n:"常敗軍",d:"被搶走 5 件。停車場為您保留了座位。"} },
+  { key:"hat_trick", icon:"🎯", chk:c=>c.winStreak>=3,
+    en:{n:"Hammer Hat-Trick",d:"Won 3 bid wars in a row without a single loss."},
+    zh:{n:"三連槌",d:"連續得標 3 件，中途一場都沒輸。"} },
+  // 收藏系
+  { key:"food_hall", icon:"🍽️", chk:()=>ownedInWing("food")>=6,
+    en:{n:"Freeport of Flavours",d:"Acquired any 6 lots from the Food Hall."},
+    zh:{n:"食品館大戶",d:"收藏食品館任 6 件拍品。"} },
+  { key:"tech_pav", icon:"📱", chk:()=>ownedInWing("tech")>=6,
+    en:{n:"Patron of the Pavilion",d:"Acquired any 6 lots from the Tech Pavilion."},
+    zh:{n:"3C館金主",d:"收藏 3C 館任 6 件拍品。"} },
+  { key:"art_wing", icon:"🖼️", chk:()=>ownedInWing("art")>=6,
+    en:{n:"Benefactor of the Arts",d:"Acquired any 6 lots from the Art Wing."},
+    zh:{n:"藝術館贊助人",d:"收藏藝術館任 6 件拍品。"} },
+  { key:"coll_10", icon:"🏛️", chk:()=>owned.size>=10,
+    en:{n:"Double Digits",d:"10 masterpieces acquired. The board nods."},
+    zh:{n:"十件俱樂部",d:"收藏總數達 10 件，董事會點頭了。"} },
+  { key:"coll_30", icon:"📦", chk:()=>owned.size>=30,
+    en:{n:"The Vault Overflows",d:"30 masterpieces. Storage is a rounding error."},
+    zh:{n:"藏品爆倉",d:"收藏總數達 30 件，倉庫只是個小數點。"} },
+  // 土豪系
+  { key:"big_nod", icon:"💎", chk:c=>c.maxHammer>5e6,
+    en:{n:"The Five-Million Nod",d:"One hammer above $5,000,000. One slow nod."},
+    zh:{n:"五百萬一點頭",d:"單件落槌價破 $5,000,000，只緩緩點了一次頭。"} },
+  { key:"liquidity", icon:"💰", chk:()=>saved>5e7,
+    en:{n:"Liquidity Legend",d:"Lifetime savings past $50,000,000. Not a cent spent."},
+    zh:{n:"流動性傳說",d:"累計省下超過 $50,000,000，一毛都沒付。"} },
+  { key:"top_rank", icon:"👑", chk:()=>rankIndex(saved)===RANKS.length-1,
+    en:{n:"Cultural Force Majeure",d:"Reached the highest collector rank."},
+    zh:{n:"登峰造極",d:"藏家等級升到最高，文化本體認證。"} },
+  // 彩蛋系（捉迷藏功能已在 → 直接掛勾顯示）
+  { key:"cloudy", icon:"🔍", chk:c=>c.mascot>=1,
+    en:{n:"Cloudy Spotter",d:"Found Cloudy hiding in a lot. Marketing is ecstatic."},
+    zh:{n:"雲寶捕手",d:"找到躲貓貓的雲寶 1 次，行銷部欣喜若狂。"} }
+];
+let achUnlocked = JSON.parse(localStorage.getItem(LS("ach")) || "{}");   // key -> 解鎖日期
+let achCnt = Object.assign(
+  { wins:0, losses:0, winStreak:0, maxTaps:0, butler:0, mascot:0, maxHammer:0, wings:[] },
+  JSON.parse(localStorage.getItem(LS("achCnt")) || "{}"));
+let achWarRef = null, achWarTaps = 0;     // 單場舉牌數（記憶體即可：重繪/重整＝戰局取消）
+let achQueue = [], achQueueBusy = false;  // 一次解多個 → 排隊不疊彈
+let achFresh = new Set();                 // 剛解鎖的 key：渲染時播灰→亮動畫
+function persistAch(){
+  localStorage.setItem(LS("ach"), JSON.stringify(achUnlocked));
+  localStorage.setItem(LS("achCnt"), JSON.stringify(achCnt));
+}
+function achToday(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function ownedInWing(w){ return PRODUCTS.filter(p=>p.wing===w && owned.has(p.id)).length; }
+// 中央計數＋判定入口：既有系統的結算點各呼叫一行
+function achieveBump(ev, val){
+  // 整包 try/catch：成就只是加分項，判定出錯絕不能外溢炸掉宿主流程（結帳/競標）
+  try{
+  const c = achCnt;
+  if (ev==="win"){ c.wins++; c.winStreak++; if (val > c.maxHammer) c.maxHammer = val; }
+  else if (ev==="lose"){ c.losses++; c.winStreak = 0; }
+  else if (ev==="tap"){
+    if (bidState !== achWarRef){ achWarRef = bidState; achWarTaps = 0; }   // 換場歸零
+    achWarTaps++;
+    if (achWarTaps > c.maxTaps) c.maxTaps = achWarTaps;
+  }
+  else if (ev==="butler"){ c.butler++; }
+  else if (ev==="mascot"){ c.mascot++; }
+  else if (ev==="wing"){
+    if (["art","food","tech"].includes(wing) && !c.wings.includes(wing)) c.wings.push(wing);
+  }
+  // ev==="order"：不動計數，只重新判定（收藏數/等級/累計省下都讀既有 state）
+  persistAch();
+  evalAch(false);
+  }catch(e){ console.warn("achievement check failed:", e); }
+}
+function evalAch(silent){
+  const today = achToday();
+  let changed = false;
+  ACH_LIST.forEach(a=>{
+    if (achUnlocked[a.key] || !a.chk(achCnt)) return;
+    achUnlocked[a.key] = today;
+    changed = true;
+    if (!silent){ achFresh.add(a.key); achQueue.push(a.key); }
+  });
+  if (!changed) return;
+  persistAch();
+  if (!silent){ pumpAchQueue(); gcEvent("achievement"); }   // 流量事件：成就解鎖（session 去重；回溯補發不送）
+  if ($("achWrap").style.display !== "none") renderAch();
+}
+function pumpAchQueue(){
+  if (achQueueBusy) return;
+  const key = achQueue.shift();
+  if (!key) return;
+  achQueueBusy = true;
+  const a = ACH_LIST.find(x=>x.key===key);
+  toast(T().ach_unlock_toast(a[lang].n));
+  sfxRankUp();
+  setTimeout(()=>{ achQueueBusy = false; pumpAchQueue(); }, 2200);
+}
+function renderAch(){
+  $("achCount").textContent = Object.keys(achUnlocked).length + " / " + ACH_LIST.length;
+  $("achGrid").innerHTML = ACH_LIST.map(a=>{
+    const date = achUnlocked[a.key];
+    return `<div class="ach-frame ${date?"":"ach-locked"} ${achFresh.has(a.key)?"ach-new":""}">
+      ${date?'<div class="ach-seal">AWARDED</div>':""}
+      <div class="ach-medal">${a.icon}</div>
+      <div class="ach-name">${date ? a[lang].n : "???"}</div>
+      <div class="ach-desc">${a[lang].d}</div>
+      ${date?`<div class="ach-date">🏅 ${date}</div>`:""}
+    </div>`;
+  }).join("");
+  achFresh.clear();
+}
+function switchMuseumSub(sub){
+  $("subCollBtn").classList.toggle("on", sub==="coll");
+  $("subAchBtn").classList.toggle("on", sub==="ach");
+  $("collGrid").style.display = sub==="coll" ? "" : "none";
+  $("achWrap").style.display = sub==="ach" ? "" : "none";
+  if (sub==="ach") renderAch();
+}
+$("subCollBtn").onclick = ()=>switchMuseumSub("coll");
+$("subAchBtn").onclick = ()=>switchMuseumSub("ach");
+// 舊玩家回溯補發：可由既有 state 推導的計數先補上，不可推導的從 0 起算；補發不放煙火
+function achRetro(){
+  const hp = Object.values(hammerPrices);
+  if (hp.length){
+    if (achCnt.wins < 1) achCnt.wins = 1;                       // 有落槌價紀錄＝至少贏過一場
+    achCnt.maxHammer = Math.max(achCnt.maxHammer, ...hp);
+  }
+  if (!achCnt.mascot){
+    for (let i=0;i<localStorage.length;i++){
+      const k = localStorage.key(i);
+      if (k && k.indexOf(LS("mascot_found_"))===0 && localStorage.getItem(k)==="1"){ achCnt.mascot = 1; break; }
+    }
+  }
+  if (["art","food","tech"].includes(wing) && !achCnt.wings.includes(wing)) achCnt.wings.push(wing);
+  persistAch();
+  evalAch(true);   // 收藏數/等級/省下金額等 chk 直讀既有 state，這裡一併補發
 }
 
 // ── share card (certificate) ────────────────────────────
@@ -1308,13 +1708,165 @@ function downloadCard(){
   });
 }
 
+// ── fakeCrowd 假現場人氣（A 系統：純顯示，集中一個模組）──────
+// seed 全走現有 mascotHash；不進 localStorage（mock 鍵僅測試用）；不碰任何帳。
+// 宿主只掛一行 hook：placeBid/playerBid/rivalExitThenCountdown/endBidWar/cancelBidWar/openDetail/renderAll。
+function crowdDateStr(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+// 測試用 mock：localStorage christebys_crowd_mock_hour = "3" 可模擬深夜曲線
+function crowdHour(){
+  const m = localStorage.getItem(LS("crowd_mock_hour"));
+  if (m != null && m !== ""){ const h = parseInt(m); if (!isNaN(h)) return Math.max(0, Math.min(23, h)); }
+  return new Date().getHours();
+}
+// 24 小時可信曲線係數（深夜低、晚間高），基準 60~380
+const CROWD_CURVE = [.22,.14,.08,.04,.02,.03,.07,.14,.22,.30,.36,.42,.48,.46,.44,.48,.55,.65,.78,.90,1,.95,.72,.45];
+const crowdClamp = n => Math.max(40, Math.min(499, Math.round(n)));   // 永不 <40、不出 4 位數
+
+// A1. 大廳在場人數：曲線基準＋日期+小時 seed 抖動＋停留期間慢漂移
+let crowdLobbyN = null, crowdLobbyTimer = null;
+function crowdLobbySeed(){
+  const h = crowdHour();
+  const base = 60 + (380 - 60) * CROWD_CURVE[h];
+  const jit = (mascotHash(crowdDateStr() + "@lobby" + h) % 25) - 12;   // ±12，同一小時內重整相近
+  return crowdClamp(base + jit);
+}
+function crowdLobbyRender(){
+  if (crowdLobbyN == null) return;
+  $("crowdLobbyTxt").textContent = T().crowd_lobby(crowdLobbyN);
+}
+function crowdLobbyTick(){
+  let d;
+  if (Math.random() < 0.08) d = 7 + Math.floor(Math.random()*6);                    // 偶爾一團人進場 +7~12
+  else d = (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random()*4));      // ±1~4
+  crowdLobbyN = crowdClamp(crowdLobbyN + d);
+  crowdLobbyRender();
+  crowdLobbyTimer = setTimeout(crowdLobbyTick, 6000 + Math.random()*9000);          // 每 6~15 秒
+}
+
+// A2. 單件圍觀人數：lot id + 日期 seed（3~48，貴的偏多），詳情頁開著每 8~20 秒 ±1~2
+let crowdWatchN = null, crowdWatchTimer = null;
+function crowdWatchSeed(p){
+  let n = 3 + mascotHash(crowdDateStr() + "#watch" + p.id) % 34;
+  if (p.price >= 5e6) n += 12; else if (p.price >= 1e6) n += 6;   // 貴的拍品圍觀偏多
+  return Math.max(3, Math.min(48, n));
+}
+function crowdWatchRender(){
+  if (crowdWatchN == null) return;
+  $("dWatch").textContent = T().crowd_watch(crowdWatchN);
+}
+function crowdWatchStart(p){
+  // 比照 crowdBid：假人氣是加分項，任何例外不得外溢到 openDetail 宿主流程
+  try{
+  clearTimeout(crowdWatchTimer);
+  crowdWatchN = crowdWatchSeed(p);
+  crowdWatchRender();
+  const tick = ()=>{
+    try{
+    if (!$("detail").classList.contains("open")){ crowdWatchTimer = null; return; }   // 關頁自停
+    crowdWatchN = Math.max(3, Math.min(48, crowdWatchN + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random()*2))));
+    crowdWatchRender();
+    crowdWatchTimer = setTimeout(tick, 8000 + Math.random()*12000);
+    }catch(e){ crowdWatchTimer = null; }
+  };
+  crowdWatchTimer = setTimeout(tick, 8000 + Math.random()*12000);
+  }catch(e){ console.warn("crowd watch failed:", e); }
+}
+
+// A3. 競標中同場人數：只讀 bidState、自己的 UI 元素，不碰戰局本體
+let crowdWarState = null, crowdWarEndedAt = 0;   // {id, n, timers[]}
+function crowdBidEls(id){
+  const els = [...document.querySelectorAll(`.card[data-pid="${id}"] .bid-crowd`)];
+  if (detailId === id && $("detail").classList.contains("open")) els.push($("dBidCrowd"));
+  return els;
+}
+function crowdBidRender(){
+  if (!crowdWarState) return;
+  crowdBidEls(crowdWarState.id).forEach(el=>{
+    el.textContent = T().crowd_bid(crowdWarState.n);
+    el.classList.add("show");
+  });
+}
+function crowdBid(ev){
+  try{
+    if (ev === "start"){
+      if (!bidState) return;
+      crowdWarState = {
+        id: bidState.id,
+        n: 3 + mascotHash(crowdDateStr() + "#bidwar" + bidState.id) % 7,   // seed 起值 3~9
+        timers: []
+      };
+      crowdBidRender();
+    } else if (ev === "tap" && crowdWarState){
+      // 玩家舉牌後 1~3 秒內 +1~2（有人被你刺激到）
+      const t = setTimeout(()=>{
+        if (!crowdWarState) return;
+        crowdWarState.n = Math.min(24, crowdWarState.n + 1 + Math.floor(Math.random()*2));
+        crowdBidRender();
+      }, 1000 + Math.random()*2000);
+      crowdWarState.timers.push(t);
+    } else if (ev === "rivalExit" && crowdWarState){
+      const t = setTimeout(()=>{
+        if (!crowdWarState) return;
+        crowdWarState.n = Math.max(2, crowdWarState.n - (1 + Math.floor(Math.random()*2)));
+        crowdBidRender();
+      }, 900);
+      crowdWarState.timers.push(t);
+    } else if (ev === "end"){
+      if (!crowdWarState) return;
+      crowdWarState.timers.forEach(clearTimeout);
+      crowdWarState = null;
+      crowdWarEndedAt = Date.now();
+      document.querySelectorAll(".bid-crowd").forEach(el=>{ el.classList.remove("show"); el.textContent = ""; });
+    }
+  }catch(e){}
+}
+
+// A4. 環境動態 toast：每 50~120 秒一則；玩家競標戰中一律不彈、結束 5 秒後才恢復；共用既有 toast 不疊窗
+function crowdAmbientFire(){
+  if (bidState || Date.now() - crowdWarEndedAt < 5000) return false;   // 戰局硬閘門
+  const r = Math.random();
+  let msg;
+  if (r < 0.5)       msg = T().amb_won(pick(T().crowd_cities), pick(PRODUCTS).lot);
+  else if (r < 0.8)  msg = T().amb_new;
+  else               msg = T().amb_pass(pick(PRODUCTS).lot);
+  toast(msg);
+  return true;
+}
+function crowdAmbientSchedule(){
+  setTimeout(()=>{
+    try{ crowdAmbientFire(); }catch(e){}
+    crowdAmbientSchedule();
+  }, 50000 + Math.random()*70000);
+}
+
+function crowdRenderAll(){   // 換語言即時切換文案（renderAll 掛一行）
+  crowdLobbyRender();
+  if ($("detail").classList.contains("open")) crowdWatchRender();
+  crowdBidRender();
+}
+function crowdInit(){
+  try{
+    crowdLobbyN = crowdLobbySeed();
+    crowdLobbyRender();
+    crowdLobbyTimer = setTimeout(crowdLobbyTick, 6000 + Math.random()*9000);
+    crowdAmbientSchedule();
+  }catch(e){ console.warn("fakeCrowd init failed:", e); }
+}
+
 // ── events ─────────────────────────────────────────────
 document.addEventListener("click", e=>{
+  // 吉祥物優先攔截：只吃自己的點擊，絕不觸發舉牌/開詳情
+  const mc = e.target.closest(".mascot");
+  if (mc){ e.stopPropagation(); e.preventDefault(); mascotFound(); return; }
   const wingBtn = e.target.closest("[data-wing]");
   if (wingBtn){
     wing = wingBtn.dataset.wing;
     localStorage.setItem(LS("wing"), wing);
     renderShop();
+    achieveBump("wing");   // 成就 hook：三館巡禮
     return;
   }
   const add = e.target.closest("[data-add]");
@@ -1334,6 +1886,12 @@ $("checkoutBtn").onclick = startCheckout;
 $("detailMask").onclick = ()=>$("detail").classList.remove("open");
 $("dAdd").onclick = ()=>{ if(detailId) placeBid(detailId, $("dAdd")); }; // 進競標戰，戰局中不關詳情頁
 $("hdrRankBtn").onclick = ()=>openRankModal(true);
+$("mascotChip").onclick = ()=>{
+  if (mascotFoundToday()){ toast(T().mascot_found_badge(mascotStreak())); return; }
+  toast(T().mascot_hint_toast(T()["wing_" + mascotTarget().p.wing]));   // 模糊提示：躲在哪個館
+};
+$("mClose").onclick = ()=>$("mascotPop").classList.remove("open");
+$("mPopImg").src = MASCOT_IMG;
 $("rankMask").onclick = $("rankClose").onclick = ()=>openRankModal(false);
 $("resBack").onclick = ()=>{
   $("result").classList.remove("open");
@@ -1350,11 +1908,13 @@ function switchTab(t){
   $("tabColl").classList.toggle("on", t==="coll");
   $("viewShop").style.display = t==="shop" ? "" : "none";
   $("viewColl").style.display = t==="coll" ? "" : "none";
-  if (t==="coll") renderColl();
+  if (t==="coll"){ renderColl(); renderAch(); }
 }
 
-function renderAll(){ applyI18n(); renderShop(); renderColl(); renderHdr(); applyMuteUI(); }
+function renderAll(){ applyI18n(); renderShop(); renderColl(); renderAch(); renderHdr(); applyMuteUI(); crowdRenderAll(); }
+achRetro();   // 成就：舊資料回溯補發（要在首次渲染前）
 renderAll();
+crowdInit();  // 假現場人氣：大廳人數＋環境動態 toast 起跑
 </script>
 </body>
 </html>
